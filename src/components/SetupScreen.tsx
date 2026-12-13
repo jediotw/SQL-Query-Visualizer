@@ -4,15 +4,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Binary,
-  Database,
-  GitBranch,
   KeyRound,
   Layers,
   Link2,
   Play,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
   Table2,
   Wand2,
 } from 'lucide-react'
@@ -28,24 +25,6 @@ const ACCENTS: Record<string, { bg: string; text: string; border: string; bar: s
   teal: { bg: 'bg-teal-50', text: 'text-teal-700', border: 'border-teal-200', bar: 'bg-teal-400' },
   amber: { bg: 'bg-amber-50', text: 'text-amber-700', border: 'border-amber-200', bar: 'bg-amber-400' },
 }
-
-const FEATURES = [
-  {
-    icon: GitBranch,
-    title: 'Logical order, made visible',
-    body: 'FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER → LIMIT.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Verified, never invented',
-    body: 'Every generated query is executed in SQLite WASM and compared with the visual result.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Reason about every row',
-    body: 'Inspect predictions, row journeys, NULL semantics, and what-if variants.',
-  },
-]
 
 export default function SetupScreen() {
   const setup = useStudio((s) => s.setup)
@@ -96,50 +75,24 @@ export default function SetupScreen() {
           </div>
         </div>
 
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:pt-14">
+        <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:pt-10">
           <motion.div
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end"
+            className="max-w-3xl"
           >
-            <div>
-              <Badge tone="blue" dot className="mb-4">
-                Interactive SQL laboratory
-              </Badge>
-              <h1 className="max-w-2xl text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-ink-strong sm:text-[2.6rem]">
-                See how a query changes data,
-                <span className="text-accent"> one step at a time.</span>
-              </h1>
-              <p className="mt-4 max-w-xl text-sm leading-6 text-muted">
-                Build or paste a query, then watch real bookstore rows move through joins, filters, groups, and
-                projections. Every row keeps its history — every result is checked against SQLite.
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium text-muted">
-                <span className="inline-flex items-center gap-1.5">
-                  <Database size={13} className="text-accent" /> Real SQLite WASM
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Table2 size={13} className="text-accent" /> Editable sample data
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MousePointerIcon /> Row-level provenance
-                </span>
-              </div>
-            </div>
-
-            <div className="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {FEATURES.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="rounded-xl border border-line bg-panel/80 p-3.5 shadow-card backdrop-blur-sm"
-                >
-                  <feature.icon size={15} className="text-accent" />
-                  <div className="mt-2 text-[11px] font-semibold leading-4 text-ink-strong">{feature.title}</div>
-                  <div className="mt-1 text-[10px] leading-4 text-muted">{feature.body}</div>
-                </div>
-              ))}
-            </div>
+            <Badge tone="blue" dot>
+              Step 2 · Prepare your dataset
+            </Badge>
+            <h1 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em] text-ink-strong sm:text-3xl">
+              Choose the data you’ll explore.
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
+              Select which related tables to include, set a repeatable random seed, and preview the generated rows.
+              Then start building to see how your query transforms this data through each SQL step. You can change
+              the dataset later in the studio.
+            </p>
           </motion.div>
 
           {/* Dataset configuration ------------------------------------------ */}
@@ -147,13 +100,10 @@ export default function SetupScreen() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08 }}
-            className="mt-10 grid gap-4 lg:grid-cols-[340px_1fr]"
+            className="mt-7 grid gap-4 lg:grid-cols-[340px_1fr]"
           >
             <div className="rounded-2xl border border-line bg-panel p-5 shadow-card">
-              <div className="flex items-center justify-between gap-3">
-                <SectionLabel>Choose your dataset</SectionLabel>
-                <Badge tone="blue">Step 2</Badge>
-              </div>
+              <SectionLabel>Choose your dataset</SectionLabel>
               <p className="mt-1.5 text-xs leading-5 text-muted">
                 The same fixed Bookstore schema grows in dependency order. Start small or expose all four tables.
               </p>
@@ -413,12 +363,4 @@ export default function SetupScreen() {
 
 function storeTablesForCount(count: number): string[] {
   return ['authors', 'books', 'sales', 'reviews'].slice(0, Math.max(1, Math.min(4, count)))
-}
-
-function MousePointerIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-accent">
-      <path d="m4 4 7.07 17 2.51-7.39L21 11.07z" />
-    </svg>
-  )
 }
