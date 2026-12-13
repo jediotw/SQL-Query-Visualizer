@@ -24,10 +24,10 @@ export function Dock() {
   const verified = validation.status === 'ok'
 
   return (
-    <section className="flex h-[248px] shrink-0 flex-col border-t border-slate-200 bg-white shadow-[0_-1px_0_rgba(15,23,42,0.02)] sm:h-[288px] lg:h-[312px]">
+    <section className="flex h-[276px] shrink-0 flex-col border-t border-line bg-panel shadow-[0_-1px_0_rgba(15,23,42,0.02)] sm:h-[316px] lg:h-[344px]">
       <StageProgress />
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 px-3 py-1.5">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-1.5">
         <SegmentedControl
           size="sm"
           value={dockTab}
@@ -36,7 +36,7 @@ export function Dock() {
             ...tab,
             badge:
               tab.value === 'result' && resultCount > 0 ? (
-                <span className="ml-0.5 rounded bg-slate-100 px-1 font-mono text-[8px] text-slate-500">{resultCount}</span>
+                <span className="ml-0.5 rounded bg-panel-2 px-1 font-mono text-[9px] text-muted">{resultCount}</span>
               ) : tab.value === 'verify' && verified ? (
                 <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-emerald-500" />
               ) : undefined,
@@ -44,8 +44,8 @@ export function Dock() {
         />
         <div className="ml-auto flex items-center gap-2">
           {validation.status === 'pending' && (
-            <span className="hidden items-center gap-1 text-[9px] text-blue-500 sm:inline-flex">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-500" /> verifying
+            <span className="hidden items-center gap-1 text-[10px] text-accent sm:inline-flex">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> verifying
             </span>
           )}
           <TimelineControls />
@@ -65,7 +65,7 @@ export function ValidationPill() {
   const validation = useStudio((s) => s.validation)
   if (validation.status === 'skipped') {
     return (
-      <span className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[9px] font-medium text-slate-400 sm:inline-flex">
+      <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2 py-0.5 text-[10px] font-medium text-muted-2 sm:inline-flex">
         <span className="h-1.5 w-1.5 rounded-full bg-slate-300" /> not verified
       </span>
     )

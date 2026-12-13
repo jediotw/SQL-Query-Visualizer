@@ -78,7 +78,7 @@ export function PredicateGroupEditor({
       <button
         type="button"
         onClick={() => onChange({ id: `group-${Date.now()}`, combinator: 'AND', items: [makeItem()] })}
-        className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-200 bg-slate-50/40 px-3 py-2.5 text-[11px] font-medium text-slate-500 transition-colors hover:border-blue-300 hover:bg-blue-50/40 hover:text-blue-600"
+        className="focus-ring flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-line bg-panel-2/40 px-3 py-2.5 text-[11px] font-medium text-muted transition-colors hover:border-accent-line hover:bg-accent-weak/50 hover:text-accent"
       >
         <Plus size={12} /> Add condition
       </button>
@@ -121,7 +121,7 @@ export function PredicateGroupEditor({
           <div
             key={predicate.id}
             className={cn(
-              'relative rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm',
+              'relative rounded-lg border border-line bg-panel p-1.5 shadow-sm',
               compact && 'p-1',
             )}
           >
@@ -132,12 +132,12 @@ export function PredicateGroupEditor({
                   onClick={() =>
                     onChange({ ...group, combinator: group.combinator === 'AND' ? 'OR' : 'AND' })
                   }
-                  className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-slate-500 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
+                  className="rounded border border-line bg-panel-2 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-muted transition-colors hover:border-accent-line hover:bg-accent-weak hover:text-accent"
                   title="Toggle AND / OR for this group"
                 >
                   {group.combinator}
                 </button>
-                <div className="h-px flex-1 bg-slate-100" />
+                <div className="h-px flex-1 bg-panel-3" />
               </div>
             )}
             <div className="flex flex-wrap items-center gap-1">
@@ -278,7 +278,7 @@ export function PredicateGroupEditor({
                         })
                       }
                     />
-                    <span className="text-[9px] text-slate-400">and</span>
+                    <span className="text-[9px] text-muted-2">and</span>
                     <Input
                       className="w-full font-mono text-[11px]"
                       value={
@@ -301,7 +301,7 @@ export function PredicateGroupEditor({
                 <Button
                   variant="ghost"
                   size="icon-sm"
-                  className="shrink-0 text-slate-300 hover:text-rose-500"
+                  className="shrink-0 text-muted-2 hover:text-rose-500"
                   onClick={() => {
                     const items = group.items.filter((item) => item.id !== predicate.id)
                     onChange(items.length > 0 ? { ...group, items } : null)
@@ -313,7 +313,7 @@ export function PredicateGroupEditor({
               </div>
             </div>
             {!compact && (
-              <div className="mt-0.5 px-0.5 font-mono text-[9px] text-slate-400">
+              <div className="mt-0.5 px-0.5 font-mono text-[9px] text-muted-2">
                 {exprLabel(predicate.left)} {predicate.op.toLowerCase()}
                 {predicate.right ? ` ${exprLabel(predicate.right)}` : ''}
                 {predicate.values ? ` (${predicate.values.map((value) => (value === null ? 'NULL' : String(value))).join(', ')})` : ''}
@@ -327,7 +327,7 @@ export function PredicateGroupEditor({
         <Button
           variant="ghost"
           size="xs"
-          className="text-blue-600 hover:bg-blue-50"
+          className="text-accent hover:bg-accent-weak"
           onClick={() => onChange({ ...group, items: [...group.items, makeItem()] })}
         >
           <Plus size={11} /> Condition
@@ -335,7 +335,7 @@ export function PredicateGroupEditor({
         <Button
           variant="ghost"
           size="xs"
-          className="text-slate-400 hover:text-rose-600"
+          className="text-muted-2 hover:text-rose-600"
           onClick={() => onChange(null)}
         >
           Clear all

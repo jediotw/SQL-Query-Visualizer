@@ -1,6 +1,6 @@
 import { clsx as cn } from 'clsx'
 import type { ReactNode } from 'react'
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
@@ -15,12 +15,12 @@ type ButtonSize = 'xs' | 'sm' | 'md' | 'icon' | 'icon-sm'
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary:
-    'bg-blue-600 text-white shadow-sm shadow-blue-600/20 hover:bg-blue-700 disabled:bg-blue-300 disabled:shadow-none',
+    'bg-action text-white shadow-sm shadow-action/20 hover:bg-action-hover disabled:bg-action/40 disabled:shadow-none',
   secondary:
-    'border border-slate-200 bg-white text-slate-700 shadow-card hover:border-slate-300 hover:bg-slate-50 disabled:text-slate-300',
-  ghost: 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 disabled:text-slate-300',
+    'border border-line bg-panel text-ink shadow-card hover:border-line-strong hover:bg-panel-2 disabled:text-muted-2',
+  ghost: 'text-muted hover:bg-panel-2 hover:text-ink-strong disabled:text-muted-2',
   danger: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 disabled:opacity-50',
-  subtle: 'bg-slate-100 text-slate-700 hover:bg-slate-200 disabled:opacity-50',
+  subtle: 'bg-panel-2 text-ink hover:bg-panel-3 disabled:opacity-50',
 }
 
 const buttonSizes: Record<ButtonSize, string> = {
@@ -69,7 +69,7 @@ export function Select({
   return (
     <select
       className={cn(
-        'ui-select focus-ring h-8 min-w-0 rounded-lg border border-slate-200 bg-white py-1 pl-2.5 pr-7 text-xs text-slate-700 shadow-sm transition-colors hover:border-slate-300 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400',
+        'ui-select focus-ring h-8 min-w-0 rounded-lg border border-line bg-panel py-1 pl-2.5 pr-7 text-[12px] text-ink shadow-sm transition-colors hover:border-line-strong disabled:cursor-not-allowed disabled:bg-panel-2 disabled:text-muted-2',
         className,
       )}
       {...props}
@@ -83,7 +83,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
   return (
     <input
       className={cn(
-        'focus-ring h-8 min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-800 shadow-sm transition-colors placeholder:text-slate-400 hover:border-slate-300 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400',
+        'focus-ring h-8 min-w-0 rounded-lg border border-line bg-panel px-2.5 text-[12px] text-ink shadow-sm transition-colors placeholder:text-muted-2 hover:border-line-strong disabled:cursor-not-allowed disabled:bg-panel-2 disabled:text-muted-2',
         className,
       )}
       {...props}
@@ -95,7 +95,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return (
     <textarea
       className={cn(
-        'focus-ring min-w-0 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 shadow-sm transition-colors placeholder:text-slate-400',
+        'focus-ring min-w-0 rounded-lg border border-line bg-panel px-2.5 py-2 text-[12px] text-ink shadow-sm transition-colors placeholder:text-muted-2',
         className,
       )}
       {...props}
@@ -119,8 +119,8 @@ export function Toggle({
   return (
     <div className={cn('flex items-start justify-between gap-3', disabled && 'opacity-50')}>
       <div className="min-w-0">
-        <div className="text-xs font-medium text-slate-700">{label}</div>
-        {description && <div className="mt-0.5 text-[11px] leading-4 text-slate-500">{description}</div>}
+        <div className="text-[12px] font-medium text-ink">{label}</div>
+        {description && <div className="mt-0.5 text-[11px] leading-4 text-muted">{description}</div>}
       </div>
       <button
         type="button"
@@ -131,13 +131,13 @@ export function Toggle({
         onClick={() => onChange(!checked)}
         className={cn(
           'focus-ring relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition-colors',
-          checked ? 'bg-blue-600' : 'bg-slate-300',
+          checked ? 'bg-action' : 'bg-line-strong',
           disabled && 'cursor-not-allowed',
         )}
       >
         <span
           className={cn(
-            'absolute top-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-transform',
+            'knob absolute top-0.5 h-4 w-4 rounded-full shadow-sm transition-transform',
             checked ? 'translate-x-[18px]' : 'translate-x-0.5',
           )}
         />
@@ -156,12 +156,12 @@ export function Checkbox({
   label: string
 }) {
   return (
-    <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-700">
+    <label className="flex cursor-pointer items-center gap-2 text-[12px] text-ink">
       <input
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="h-3.5 w-3.5 rounded border-slate-300 text-blue-600 accent-blue-600"
+        className="h-3.5 w-3.5 rounded border-line-strong accent-indigo-600"
       />
       {label}
     </label>
@@ -175,7 +175,7 @@ export function Checkbox({
 export type Tone = 'slate' | 'blue' | 'green' | 'amber' | 'red' | 'violet' | 'teal'
 
 const toneClasses: Record<Tone, string> = {
-  slate: 'bg-slate-100 text-slate-600 ring-slate-200',
+  slate: 'bg-panel-2 text-muted ring-line',
   blue: 'bg-blue-50 text-blue-700 ring-blue-200/80',
   green: 'bg-emerald-50 text-emerald-700 ring-emerald-200/80',
   amber: 'bg-amber-50 text-amber-700 ring-amber-200/80',
@@ -221,7 +221,7 @@ export function Badge({
 
 export function Kbd({ children }: { children: ReactNode }) {
   return (
-    <kbd className="rounded border border-slate-200 bg-slate-50 px-1 py-0.5 font-mono text-[10px] font-medium text-slate-500">
+    <kbd className="rounded border border-line bg-panel-2 px-1 py-0.5 font-mono text-[10px] font-medium text-muted">
       {children}
     </kbd>
   )
@@ -242,7 +242,7 @@ export function SectionLabel({
 }) {
   return (
     <div className={cn('flex items-center justify-between gap-2', className)}>
-      <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">{children}</div>
+      <div className="eyebrow">{children}</div>
       {right}
     </div>
   )
@@ -264,13 +264,13 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/50 text-center',
+        'flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-panel-2/50 text-center',
         compact ? 'gap-1.5 px-4 py-6' : 'gap-2 px-6 py-10',
       )}
     >
-      {icon && <div className="mb-1 text-slate-300">{icon}</div>}
-      <div className="text-sm font-medium text-slate-600">{title}</div>
-      {body && <div className="max-w-sm text-xs leading-5 text-slate-400">{body}</div>}
+      {icon && <div className="mb-1 text-muted-2">{icon}</div>}
+      <div className="text-[13px] font-medium text-ink">{title}</div>
+      {body && <div className="max-w-sm text-[11px] leading-5 text-muted-2">{body}</div>}
       {action && <div className="mt-2">{action}</div>}
     </div>
   )
@@ -296,7 +296,7 @@ export function SegmentedControl<T extends string>({
   return (
     <div
       className={cn(
-        'inline-flex items-center rounded-lg bg-slate-100 p-0.5',
+        'inline-flex items-center rounded-lg bg-panel-2 p-0.5',
         full ? 'flex w-full' : '',
       )}
     >
@@ -307,12 +307,13 @@ export function SegmentedControl<T extends string>({
             key={option.value}
             type="button"
             onClick={() => onChange(option.value)}
+            aria-pressed={active}
             className={cn(
               'focus-ring relative inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] font-medium transition-all',
               size === 'sm' ? 'h-6 px-2 text-[11px]' : 'h-7 px-3 text-xs',
               active
-                ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70'
-                : 'text-slate-500 hover:text-slate-800',
+                ? 'bg-panel text-ink-strong shadow-sm ring-1 ring-line'
+                : 'text-muted hover:text-ink-strong',
             )}
           >
             {option.label}
@@ -362,7 +363,7 @@ export function Modal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 bg-slate-900/35 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-slate-950/45 backdrop-blur-sm"
             onClick={onClose}
           />
           <motion.div
@@ -374,21 +375,21 @@ export function Modal({
             aria-modal="true"
             aria-label={title}
             className={cn(
-              'relative flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-float',
+              'relative flex max-h-[88vh] w-full flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-float',
               width,
             )}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-5 py-4">
+            <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
               <div>
-                <h2 className="text-base font-semibold tracking-tight text-slate-900">{title}</h2>
-                {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+                <h2 className="text-[15px] font-semibold tracking-tight text-ink-strong">{title}</h2>
+                {subtitle && <p className="mt-0.5 text-[12px] text-muted">{subtitle}</p>}
               </div>
               <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Close">
                 <X size={15} />
               </Button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
-            {footer && <div className="border-t border-slate-100 bg-slate-50/60 px-5 py-3">{footer}</div>}
+            {footer && <div className="border-t border-line bg-panel-2/60 px-5 py-3">{footer}</div>}
           </motion.div>
         </div>
       )}
@@ -404,7 +405,7 @@ export function Spinner({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600',
+        'inline-block h-3.5 w-3.5 animate-spin rounded-full border-2 border-line-strong border-t-action',
         className,
       )}
     />
@@ -412,10 +413,58 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Tooltip({ label, children }: { label: string; children: ReactNode }) {
+  const wrapperRef = useRef<HTMLSpanElement>(null)
+  const [alignment, setAlignment] = useState<'center' | 'start' | 'end'>('center')
+  const [side, setSide] = useState<'top' | 'bottom'>('top')
+
+  const updatePosition = () => {
+    const wrapper = wrapperRef.current
+    const content = wrapper?.querySelector<HTMLElement>('[data-tooltip-content]')
+    if (!wrapper || !content) return
+
+    const trigger = wrapper.getBoundingClientRect()
+    const tooltip = content.getBoundingClientRect()
+    const viewportWidth = document.documentElement.clientWidth
+    const viewportHeight = document.documentElement.clientHeight
+    const centeredLeft = trigger.left + (trigger.width - tooltip.width) / 2
+    const margin = 8
+
+    setAlignment(
+      centeredLeft < margin ? 'start' : centeredLeft + tooltip.width > viewportWidth - margin ? 'end' : 'center',
+    )
+
+    const topSpace = trigger.top
+    const bottomSpace = viewportHeight - trigger.bottom
+    const fitsTop = topSpace >= tooltip.height + margin
+    const fitsBottom = bottomSpace >= tooltip.height + margin
+    setSide(fitsTop || (!fitsBottom && topSpace >= bottomSpace) ? 'top' : 'bottom')
+  }
+
+  const horizontalPosition =
+    alignment === 'start'
+      ? 'left-0 translate-x-0'
+      : alignment === 'end'
+        ? 'right-0 left-auto translate-x-0'
+        : 'left-1/2 -translate-x-1/2'
+
   return (
-    <span className="group relative inline-flex">
+    <span
+      ref={wrapperRef}
+      className="group relative inline-flex"
+      onPointerEnter={updatePosition}
+      onFocusCapture={updatePosition}
+    >
       {children}
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 hidden -translate-x-1/2 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-[10px] font-medium text-white shadow-lg group-hover:block">
+      <span
+        data-tooltip-content
+        aria-hidden="true"
+        className={cn(
+          'pointer-events-none absolute z-30 w-max rounded-md bg-ink-strong px-2 py-1 text-center text-[10px] font-medium text-panel opacity-0 shadow-lg invisible transition-opacity duration-100 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100',
+          horizontalPosition,
+          side === 'top' ? 'bottom-full mb-1.5' : 'top-full mt-1.5',
+        )}
+        style={{ maxWidth: 'min(18rem, calc(100vw - 1rem))' }}
+      >
         {label}
       </span>
     </span>
@@ -423,5 +472,5 @@ export function Tooltip({ label, children }: { label: string; children: ReactNod
 }
 
 export function Divider({ className }: { className?: string }) {
-  return <div className={cn('h-px bg-slate-100', className)} />
+  return <div className={cn('h-px bg-line', className)} />
 }

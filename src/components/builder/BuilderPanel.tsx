@@ -228,15 +228,15 @@ export function BuilderPanel() {
   stepNumbers.limit = step++
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-white">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2.5">
+    <div className="flex h-full min-h-0 flex-col bg-panel">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
         <div className="flex items-center gap-2">
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-900 text-white">
+          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-action text-white">
             <Search size={12} />
           </div>
           <div>
-            <div className="text-[12px] font-semibold tracking-tight text-slate-900">Query builder</div>
-            <div className="text-[9px] uppercase tracking-[0.14em] text-slate-400">Logical order</div>
+            <div className="text-[12px] font-semibold tracking-tight text-ink-strong">Query builder</div>
+            <div className="text-[9px] uppercase tracking-[0.14em] text-muted-2">Logical order</div>
           </div>
         </div>
         <Tooltip label="Reset the query">
@@ -246,7 +246,7 @@ export function BuilderPanel() {
         </Tooltip>
       </div>
 
-      <div className="border-b border-slate-100 px-3 py-2">
+      <div className="border-b border-line px-3 py-2">
         <SegmentedControl
           full
           size="sm"
@@ -300,7 +300,7 @@ export function BuilderPanel() {
             >
               {!spec.from ? (
                 <div className="space-y-1.5">
-                  <div className="px-0.5 text-[10px] leading-4 text-slate-500">
+                  <div className="px-0.5 text-[10px] leading-4 text-muted">
                     Every query starts with a relation. Choose the table whose rows should enter the pipeline.
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -313,13 +313,13 @@ export function BuilderPanel() {
                           key={tableName}
                           type="button"
                           onClick={() => changeTable(tableName)}
-                          className="rounded-lg border border-slate-200 bg-white px-2 py-2 text-left shadow-sm transition-all hover:-translate-y-px hover:border-blue-300 hover:shadow-card"
+                          className="rounded-lg border border-line bg-panel px-2 py-2 text-left shadow-sm transition-all hover:border-accent-line hover:shadow-card"
                         >
                           <div className="flex items-center gap-1.5">
-                            <Table2 size={11} className="text-blue-500" />
-                            <span className="font-mono text-[10px] font-semibold text-slate-700">{tableName}</span>
+                            <Table2 size={11} className="text-accent" />
+                            <span className="font-mono text-[10px] font-semibold text-ink">{tableName}</span>
                           </div>
-                          <div className="mt-0.5 text-[9px] text-slate-400">
+                          <div className="mt-0.5 text-[9px] text-muted-2">
                             {rows} rows · {schema.columns.length} cols
                           </div>
                         </button>
@@ -329,14 +329,14 @@ export function BuilderPanel() {
                 </div>
               ) : (
                 <div className="space-y-1.5">
-                  <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1.5">
-                    <Table2 size={12} className="text-blue-500" />
-                    <span className="font-mono text-[11px] font-semibold text-slate-700">{spec.from.table}</span>
-                    <span className="font-mono text-[9px] text-slate-400">AS {spec.from.alias}</span>
+                  <div className="flex items-center gap-1.5 rounded-lg border border-line bg-panel px-2 py-1.5">
+                    <Table2 size={12} className="text-accent" />
+                    <span className="font-mono text-[11px] font-semibold text-ink">{spec.from.table}</span>
+                    <span className="font-mono text-[9px] text-muted-2">AS {spec.from.alias}</span>
                     <Badge tone="blue" className="ml-auto">{dataset.tables[spec.from.table]?.rows.length ?? 0} rows</Badge>
                   </div>
                   <div className="flex items-center gap-1">
-                    <span className="text-[9px] text-slate-400">Change source:</span>
+                    <span className="text-[9px] text-muted-2">Change source:</span>
                     <Select
                       className="h-6 flex-1 text-[10px]"
                       value={spec.from.table}
@@ -349,7 +349,7 @@ export function BuilderPanel() {
                       ))}
                     </Select>
                   </div>
-                  <p className="px-0.5 text-[9px] leading-4 text-slate-400">
+                  <p className="px-0.5 text-[9px] leading-4 text-muted-2">
                     Changing the source rebuilds the query from that table’s columns.
                   </p>
                 </div>
@@ -388,14 +388,14 @@ export function BuilderPanel() {
                               </option>
                             ))}
                           </Select>
-                          <div className="flex min-w-0 flex-1 items-center gap-1 rounded-md border border-slate-200 bg-white px-1.5 py-1">
-                            <span className="font-mono text-[10px] font-semibold text-slate-700">{join.table}</span>
-                            <span className="font-mono text-[9px] text-slate-400">AS {join.alias}</span>
+                          <div className="flex min-w-0 flex-1 items-center gap-1 rounded-md border border-line bg-panel px-1.5 py-1">
+                            <span className="font-mono text-[10px] font-semibold text-ink">{join.table}</span>
+                            <span className="font-mono text-[9px] text-muted-2">AS {join.alias}</span>
                           </div>
                           <Button
                             variant="ghost"
                             size="icon-sm"
-                            className="text-slate-300 hover:text-rose-500"
+                            className="text-muted-2 hover:text-rose-500"
                             onClick={() => removeJoin(join.id)}
                             title="Remove join"
                           >
@@ -403,12 +403,12 @@ export function BuilderPanel() {
                           </Button>
                         </div>
                         {join.type === 'CROSS' ? (
-                          <div className="rounded-md border border-blue-100 bg-blue-50/60 px-2 py-1.5 text-[9px] leading-4 text-blue-700">
+                          <div className="rounded-md border border-accent-line bg-accent-weak px-2 py-1.5 text-[10px] leading-4 text-accent">
                             CROSS JOIN pairs every left row with every right row. No ON condition is used.
                           </div>
                         ) : (
                           <div>
-                            <div className="mb-1 px-0.5 font-mono text-[9px] text-slate-400">ON</div>
+                            <div className="mb-1 px-0.5 font-mono text-[9px] text-muted-2">ON</div>
                             <PredicateGroupEditor
                               group={join.on}
                               fields={fields}
@@ -428,7 +428,7 @@ export function BuilderPanel() {
                           </div>
                         )}
                         {index > 0 && (
-                          <div className="px-0.5 text-[9px] text-slate-400">
+                          <div className="px-0.5 text-[9px] text-muted-2">
                             Joins are applied left to right; this one sees the result of the previous join.
                           </div>
                         )}
@@ -437,8 +437,8 @@ export function BuilderPanel() {
                   )
                 })}
 
-                <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/40 p-1.5">
-                  <div className="mb-1 px-1 text-[9px] font-medium uppercase tracking-wide text-slate-400">
+                <div className="rounded-lg border border-dashed border-line bg-panel-2/40 p-1.5">
+                  <div className="mb-1 px-1 text-[9px] font-medium uppercase tracking-wide text-muted-2">
                     Add a related table
                   </div>
                   <div className="flex flex-wrap gap-1">
@@ -449,7 +449,7 @@ export function BuilderPanel() {
                           key={tableName}
                           type="button"
                           onClick={() => addJoin(tableName)}
-                          className="rounded-md border border-slate-200 bg-white px-1.5 py-1 font-mono text-[9px] text-slate-500 shadow-sm transition-colors hover:border-blue-300 hover:text-blue-600"
+                          className="rounded-md border border-line bg-panel px-1.5 py-1 font-mono text-[9px] text-muted shadow-sm transition-colors hover:border-accent-line hover:text-accent"
                         >
                           + {tableName}
                         </button>
@@ -513,7 +513,7 @@ export function BuilderPanel() {
                         ))}
                       </div>
                     ) : (
-                      <div className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[9px] leading-4 text-slate-400">
+                      <div className="rounded-md border border-line bg-panel px-2 py-1.5 text-[9px] leading-4 text-muted-2">
                         {hasAggregate
                           ? 'No GROUP BY: all input rows form one implicit group.'
                           : 'No grouping yet. Add a column, or use an aggregate in SELECT.'}
@@ -534,7 +534,7 @@ export function BuilderPanel() {
                         </option>
                       ))}
                     </Select>
-                    <p className="px-0.5 text-[9px] leading-4 text-slate-400">
+                    <p className="px-0.5 text-[9px] leading-4 text-muted-2">
                       Adding a grouping column also adds it to SELECT so the projection stays valid.
                     </p>
                   </div>
@@ -599,18 +599,18 @@ export function BuilderPanel() {
                   summary={spec.distinct ? 'Remove duplicate output rows' : 'Duplicates are kept'}
                   onFocus={() => focus('distinct')}
                 >
-                  <label className="flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 bg-white px-2 py-1.5">
+                  <label className="flex cursor-pointer items-start gap-2 rounded-md border border-line bg-panel px-2 py-1.5">
                     <input
                       type="checkbox"
                       checked={spec.distinct}
                       onChange={(event) =>
                         updateSpec((current) => ({ ...current, distinct: event.target.checked }), 'distinct')
                       }
-                      className="mt-0.5 h-3.5 w-3.5 accent-blue-600"
+                      className="mt-0.5 h-3.5 w-3.5 accent-indigo-600"
                     />
-                    <span className="text-[10px] leading-4 text-slate-600">
+                    <span className="text-[10px] leading-4 text-ink">
                       Remove rows whose full projected values are identical.
-                      <span className="block text-[9px] text-slate-400">
+                      <span className="block text-[9px] text-muted-2">
                         Applies to the whole SELECT list, after projection.
                       </span>
                     </span>
@@ -638,13 +638,13 @@ export function BuilderPanel() {
                 >
                   <div className="space-y-1.5">
                     {spec.orderBy.length === 0 && (
-                      <div className="rounded-md border border-slate-200 bg-white px-2 py-1.5 text-[9px] text-slate-400">
+                      <div className="rounded-md border border-line bg-panel px-2 py-1.5 text-[9px] text-muted-2">
                         No explicit order. SQLite may return rows in any order.
                       </div>
                     )}
                     {spec.orderBy.map((item, index) => (
                       <div key={item.id} className="flex items-center gap-1">
-                        <span className="w-3 text-center font-mono text-[9px] text-slate-300">{index + 1}</span>
+                        <span className="w-3 text-center font-mono text-[9px] text-muted-2">{index + 1}</span>
                         <Select
                           className="flex-1 text-[10px]"
                           value={item.expr.kind === 'alias' ? item.expr.name : ''}
@@ -673,7 +673,7 @@ export function BuilderPanel() {
                         <Button
                           variant="ghost"
                           size="icon-sm"
-                          className="text-slate-300 hover:text-rose-500"
+                          className="text-muted-2 hover:text-rose-500"
                           onClick={() =>
                             updateSpec(
                               (current) => ({
@@ -692,7 +692,7 @@ export function BuilderPanel() {
                       <Button
                         variant="ghost"
                         size="xs"
-                        className="text-blue-600 hover:bg-blue-50"
+                        className="text-accent hover:bg-accent-weak"
                         disabled={selectAliases.length === 0}
                         onClick={addOrderItem}
                       >
@@ -702,14 +702,14 @@ export function BuilderPanel() {
                         <Button
                           variant="ghost"
                           size="xs"
-                          className="text-slate-400 hover:text-rose-600"
+                          className="text-muted-2 hover:text-rose-600"
                           onClick={() => updateSpec((current) => ({ ...current, orderBy: [] }), 'order')}
                         >
                           Clear
                         </Button>
                       )}
                     </div>
-                    <p className="px-0.5 text-[9px] leading-4 text-slate-400">
+                    <p className="px-0.5 text-[9px] leading-4 text-muted-2">
                       Sort keys reference SELECT aliases, so the output stays unambiguous.
                     </p>
                   </div>
@@ -733,7 +733,7 @@ export function BuilderPanel() {
                   <div className="space-y-1.5">
                     <div className="grid grid-cols-2 gap-1.5">
                       <label className="block">
-                        <span className="mb-0.5 block text-[9px] font-medium text-slate-500">LIMIT</span>
+                        <span className="mb-0.5 block text-[9px] font-medium text-muted">LIMIT</span>
                         <Input
                           className="w-full font-mono text-[10px]"
                           inputMode="numeric"
@@ -743,7 +743,7 @@ export function BuilderPanel() {
                         />
                       </label>
                       <label className="block">
-                        <span className="mb-0.5 block text-[9px] font-medium text-slate-500">OFFSET</span>
+                        <span className="mb-0.5 block text-[9px] font-medium text-muted">OFFSET</span>
                         <Input
                           className="w-full font-mono text-[10px]"
                           inputMode="numeric"
@@ -757,7 +757,7 @@ export function BuilderPanel() {
                       <Button
                         variant="ghost"
                         size="xs"
-                        className="text-slate-400 hover:text-rose-600"
+                        className="text-muted-2 hover:text-rose-600"
                         onClick={() =>
                           updateSpec((current) => ({ ...current, limit: null, offset: null }), 'limit')
                         }
@@ -774,7 +774,7 @@ export function BuilderPanel() {
                 </ClauseCard>
 
                 <div className="flex items-center justify-between gap-2 px-1 pb-2 pt-1">
-                  <span className="text-[9px] text-slate-400">
+                  <span className="text-[9px] text-muted-2">
                     {plural(spec.select.length, 'output expression')} · {spec.joins.length} join
                     {spec.joins.length === 1 ? '' : 's'}
                   </span>

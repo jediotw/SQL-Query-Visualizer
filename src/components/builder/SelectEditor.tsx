@@ -149,14 +149,14 @@ export function SelectEditor({
   return (
     <div className="space-y-1.5">
       {items.length === 0 && (
-        <div className="rounded-lg border border-dashed border-slate-200 bg-white/60 px-3 py-3 text-center text-[11px] text-slate-400">
+        <div className="rounded-lg border border-dashed border-line bg-panel/60 px-3 py-3 text-center text-[11px] text-muted-2">
           Choose at least one output column or aggregate.
         </div>
       )}
       {items.map((item, index) => (
-        <div key={item.id} className="rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm">
+        <div key={item.id} className="rounded-lg border border-line bg-panel p-1.5 shadow-sm">
           <div className="flex items-start gap-1">
-            <span className="mt-1.5 w-3 shrink-0 text-center font-mono text-[9px] text-slate-300">{index + 1}</span>
+            <span className="mt-1.5 w-3 shrink-0 text-center font-mono text-[9px] text-muted-2">{index + 1}</span>
             <div className="min-w-0 flex-1">
               <ExpressionPicker
                 expr={item.expr}
@@ -164,7 +164,7 @@ export function SelectEditor({
                 onChange={(expr) => updateItem(item.id, { ...item, expr, alias: autoAlias(expr) })}
               />
               <div className="mt-1 flex items-center gap-1">
-                <span className="shrink-0 font-mono text-[9px] text-slate-400">AS</span>
+                <span className="shrink-0 font-mono text-[9px] text-muted-2">AS</span>
                 <Input
                   className="h-6 flex-1 font-mono text-[10px]"
                   value={item.alias ?? ''}
@@ -176,7 +176,7 @@ export function SelectEditor({
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="h-6 w-5 text-slate-300"
+                      className="h-6 w-5 text-muted-2"
                       disabled={index === 0}
                       onClick={() => move(index, -1)}
                     >
@@ -187,7 +187,7 @@ export function SelectEditor({
                     <Button
                       variant="ghost"
                       size="icon-sm"
-                      className="h-6 w-5 text-slate-300"
+                      className="h-6 w-5 text-muted-2"
                       disabled={index === items.length - 1}
                       onClick={() => move(index, 1)}
                     >
@@ -197,7 +197,7 @@ export function SelectEditor({
                   <Button
                     variant="ghost"
                     size="icon-sm"
-                    className="h-6 w-5 text-slate-300 hover:text-rose-500"
+                    className="h-6 w-5 text-muted-2 hover:text-rose-500"
                     onClick={() => onChange(items.filter((entry) => entry.id !== item.id))}
                   >
                     <Trash2 size={11} />
@@ -206,23 +206,23 @@ export function SelectEditor({
               </div>
             </div>
           </div>
-          <div className="mt-0.5 truncate pl-4 font-mono text-[9px] text-slate-400">{exprLabel(item.expr)}</div>
+          <div className="mt-0.5 truncate pl-4 font-mono text-[9px] text-muted-2">{exprLabel(item.expr)}</div>
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-1">
-        <Button variant="ghost" size="xs" className="text-blue-600 hover:bg-blue-50" onClick={addColumn}>
+        <Button variant="ghost" size="xs" className="text-accent hover:bg-accent-weak" onClick={addColumn}>
           <Plus size={11} /> Column
         </Button>
         <Button
           variant="ghost"
           size="xs"
-          className="text-blue-600 hover:bg-blue-50"
+          className="text-accent hover:bg-accent-weak"
           onClick={() => onChange([...items, makeSelectFromAggregate('COUNT', '*')])}
         >
           <Plus size={11} /> COUNT(*)
         </Button>
         {items.length > 0 && (
-          <Button variant="ghost" size="xs" className="ml-auto text-slate-400 hover:text-rose-600" onClick={() => onChange([])}>
+          <Button variant="ghost" size="xs" className="ml-auto text-muted-2 hover:text-rose-600" onClick={() => onChange([])}>
             Clear
           </Button>
         )}

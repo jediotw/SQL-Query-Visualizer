@@ -29,6 +29,9 @@ export type InspectorTab = 'reason' | 'row' | 'practice' | 'compare'
 export type BuilderTab = 'build' | 'schema'
 export type DockTab = 'sql' | 'result' | 'verify'
 export type MobilePanel = 'build' | 'canvas' | 'explain'
+export type Theme = 'light' | 'dark'
+
+export const THEME_STORAGE_KEY = 'sql-studio-theme'
 
 export interface EditorMeta {
   ok: boolean
@@ -55,6 +58,7 @@ export interface EditorRawResult {
 
 interface StudioState {
   appStage: AppStage
+  theme: Theme
   setup: {
     tableCount: number
     seedText: string
@@ -100,6 +104,9 @@ interface StudioState {
   setToast: (message: string | null) => void
   showToast: (message: string) => void
 
+  setTheme: (theme: Theme) => void
+  toggleTheme: () => void
+
   setSetupTableCount: (count: number) => void
   setSetupSeedText: (text: string) => void
   regenerateSetup: (seed?: number) => void
@@ -124,6 +131,7 @@ interface StudioState {
   setPlaybackSpeed: (speed: number) => void
 
   selectRow: (stageId: string, rowId: string) => void
+  focusRow: (stageId: string, rowId: string) => void
   clearSelectedRow: () => void
   setBuilderTab: (tab: BuilderTab) => void
   setInspectorTab: (tab: InspectorTab) => void
@@ -153,6 +161,17 @@ interface StudioState {
 const initialSeed = 400000 + Math.floor(Math.random() * 99_999)
 const initialTableCount = 3
 const initialDataset = generateDataset({ tableCount: initialTableCount, seed: initialSeed })
+
+function resolveInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light'
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
+  } catch {
+    // localStorage can be unavailable in private browsing; fall back to system.
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
 const emptyEditorMeta: EditorMeta = {
   ok: true,
@@ -359,6 +378,7 @@ function withDataset(
 
 export const useStudio = create<StudioState>()((set, get) => ({
   appStage: 'setup',
+  theme: resolveInitialTheme(),
   setup: {
     tableCount: initialTableCount,
     seedText: String(initialSeed),
@@ -410,6 +430,17 @@ export const useStudio = create<StudioState>()((set, get) => ({
       if (get().toast === expected) set({ toast: null })
     }, 3200)
   },
+
+  setTheme: (theme) => {
+    set({ theme })
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Persisting the preference is best-effort.
+    }
+  },
+
+  toggleTheme: () => get().setTheme(get().theme === 'dark' ? 'light' : 'dark'),
 
   setSetupTableCount: (count) => {
     const state = get()
@@ -682,6 +713,7 @@ export const useStudio = create<StudioState>()((set, get) => ({
   selectRow: (stageId, rowId) => {
     set({ selectedRow: { stageId, rowId }, inspectorTab: 'row' })
   },
+  focusRow: (stageId, rowId) => set({ selectedRow: { stageId, rowId } }),
   clearSelectedRow: () => set({ selectedRow: null }),
   setBuilderTab: (tab) => set({ builderTab: tab }),
   setInspectorTab: (tab) => set({ inspectorTab: tab }),

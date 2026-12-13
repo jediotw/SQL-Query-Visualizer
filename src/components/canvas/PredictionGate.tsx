@@ -46,20 +46,20 @@ export function PredictionGate({ stage }: { stage: TraceStage }) {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-blue-200 bg-blue-50/60 p-4">
-      <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-blue-100/70 blur-xl" />
+    <div className="relative overflow-hidden rounded-xl border border-accent-line bg-accent-weak p-4">
+      <div className="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-accent/10 blur-xl" />
       <div className="relative">
-        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-blue-600">
+        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
           <Sparkles size={12} /> Predict the output
         </div>
-        <h3 className="mt-1.5 text-sm font-semibold text-slate-900">How many rows leave this step?</h3>
-        <p className="mt-1 max-w-lg text-[11px] leading-5 text-slate-600">
+        <h3 className="mt-1.5 text-[13px] font-semibold text-ink-strong">How many rows leave this step?</h3>
+        <p className="mt-1 max-w-lg text-[11px] leading-5 text-ink">
           Reason about the {stage.opLabel} operation before revealing it. This is the same{' '}
           <span className="font-mono">{stage.opLabel}</span> step whose data is hidden below.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Input
-            className="w-24 bg-white font-mono"
+            className="w-24 bg-panel font-mono"
             inputMode="numeric"
             placeholder="rows"
             value={guess}
@@ -71,11 +71,11 @@ export function PredictionGate({ stage }: { stage: TraceStage }) {
           <Button variant="primary" size="sm" disabled={guess === ''} onClick={check}>
             Check & reveal
           </Button>
-          <Button variant="ghost" size="sm" className="text-slate-500" onClick={() => revealStage(stage.id)}>
+          <Button variant="ghost" size="sm" className="text-muted" onClick={() => revealStage(stage.id)}>
             <Eye size={13} /> Just reveal
           </Button>
         </div>
-        <div className="mt-2 text-[9px] text-blue-500/80">
+        <div className="mt-2 text-[10px] text-accent">
           Hint: COUNT the surviving rows from the previous step, then apply the rule of {stage.opLabel}.
         </div>
       </div>

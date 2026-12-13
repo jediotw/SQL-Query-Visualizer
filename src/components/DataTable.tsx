@@ -19,27 +19,27 @@ export function ResultTable({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="flex items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-8 text-xs text-slate-400">
+      <div className="flex items-center justify-center rounded-lg border border-dashed border-line bg-panel-2/50 px-4 py-8 text-[11px] text-muted-2">
         {emptyLabel}
       </div>
     )
   }
   return (
     <div
-      className={cn('overflow-auto rounded-lg border border-slate-200 bg-white', className)}
+      className={cn('overflow-auto rounded-lg border border-line bg-panel', className)}
       style={maxHeight ? { maxHeight } : undefined}
     >
-      <table className="w-full border-collapse text-left text-xs">
-        <thead className="sticky top-0 z-10 bg-slate-50/95 backdrop-blur">
+      <table className="w-full border-collapse text-left text-[11px]">
+        <thead className="sticky top-0 z-10 bg-panel-2/95 backdrop-blur">
           <tr>
-            <th className="w-9 border-b border-slate-200 px-2 py-1.5 text-right text-[10px] font-medium text-slate-400">
+            <th className="w-9 border-b border-line px-2 py-1.5 text-right text-[10px] font-medium text-muted-2">
               #
             </th>
             {columns.map((column, index) => (
               <th
                 key={`${column}-${index}`}
                 className={cn(
-                  'whitespace-nowrap border-b border-slate-200 px-2.5 py-1.5 font-semibold text-slate-600',
+                  'whitespace-nowrap border-b border-line px-2.5 py-1.5 text-[11px] font-semibold text-ink',
                   compact && 'py-1',
                 )}
               >
@@ -50,16 +50,18 @@ export function ResultTable({
         </thead>
         <tbody>
           {rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="group border-b border-slate-100 last:border-0 hover:bg-slate-50/70">
-              <td className="w-9 px-2 py-1 text-right text-[10px] tabular-nums text-slate-300">{rowIndex + 1}</td>
+            <tr key={rowIndex} className="group border-b border-line/70 last:border-0 hover:bg-panel-2/70">
+              <td className="w-9 px-2 py-1 text-right font-mono text-[10px] tabular-nums text-muted-2">
+                {rowIndex + 1}
+              </td>
               {row.map((value, cellIndex) => (
                 <td
                   key={cellIndex}
                   className={cn(
-                    'max-w-[28rem] truncate whitespace-nowrap px-2.5 text-slate-700',
+                    'max-w-[28rem] truncate whitespace-nowrap px-2.5 text-ink',
                     compact ? 'py-1' : 'py-1.5',
-                    value === null && 'italic text-slate-400',
-                    typeof value === 'number' && 'num-mono text-[11px]',
+                    value === null && 'font-mono text-[10px] italic text-muted-2',
+                    typeof value === 'number' && 'num-mono text-[10px]',
                   )}
                   title={formatValue(value, { long: true })}
                 >

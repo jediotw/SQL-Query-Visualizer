@@ -2,11 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens ---------------------------------------------------------- */
 :root {
   color-scheme: light;
-  --grid-line: rgba(15, 23, 42, 0.045);
+
+  /* Space-separated RGB channels so Tailwind can attach an alpha value. */
+  --app: 247 248 251;
+  --panel: 255 255 255;
+  --panel-2: 245 247 250;
+  --panel-3: 238 241 246;
+
+  --line: 227 232 239;
+  --line-strong: 203 213 225;
+
+  --ink: 51 65 85;
+  --ink-strong: 15 23 42;
+  /* Both muted tones stay above WCAG AA (4.5:1) on every light surface. */
+  --muted: 71 85 105;
+  --muted-2: 93 109 132;
+
+  --accent: 79 70 229;
+  --accent-weak: 238 242 255;
+  --accent-line: 199 210 254;
+
+  /* Action color stays deep enough for white text in both themes. */
+  --action: 79 70 229;
+  --action-hover: 67 56 202;
+
+  --pk: 37 99 235;
+  --fk: 217 119 6;
+  --success: 21 128 61;
+  --danger: 220 38 38;
+  --reason: 124 58 237;
+  --warn: 180 83 9;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-float: 0 18px 50px -20px rgba(15, 23, 42, 0.28);
+
+  --focus-ring: rgba(79, 70, 229, 0.28);
+  --stage-line: rgba(79, 70, 229, 0.1);
+  --stage-gutter: #6366f1;
+  --grid-line: rgba(15, 23, 42, 0.04);
 }
 
+.dark {
+  color-scheme: dark;
+
+  --app: 11 17 32;
+  --panel: 17 24 39;
+  --panel-2: 15 23 42;
+  --panel-3: 23 32 51;
+
+  --line: 36 49 74;
+  --line-strong: 51 65 85;
+
+  --ink: 219 227 239;
+  --ink-strong: 248 250 252;
+  /* Lighter than the surfaces, but still >= 5.6:1 on panel-3. */
+  --muted: 161 176 197;
+  --muted-2: 139 154 176;
+
+  --accent: 165 180 252;
+  /* Pre-composited tints: the translucent versions were flattened over the
+     dark panel so they read the same without stacking alpha layers. */
+  --accent-weak: 30 36 71;
+  --accent-line: 48 54 116;
+
+  --action: 79 70 229;
+  --action-hover: 99 102 241;
+
+  --pk: 125 180 255;
+  --fk: 251 191 36;
+  --success: 74 222 128;
+  --danger: 251 113 133;
+  --reason: 196 181 253;
+  --warn: 251 191 36;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-float: 0 22px 60px -24px rgba(0, 0, 0, 0.7);
+
+  --focus-ring: rgba(165, 180, 252, 0.32);
+  --stage-line: rgba(129, 140, 248, 0.16);
+  --stage-gutter: #818cf8;
+  --grid-line: rgba(148, 163, 184, 0.075);
+}
+
+/* Base ------------------------------------------------------------------- */
 * {
   box-sizing: border-box;
 }
@@ -20,10 +101,12 @@ body,
 body {
   margin: 0;
   font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #0f172a;
-  background: #f6f8fb;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  color: rgb(var(--ink));
+  background: rgb(var(--app));
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 button,
@@ -34,14 +117,19 @@ textarea {
 }
 
 ::selection {
-  background: #bfdbfe;
-  color: #0f172a;
+  background: color-mix(in srgb, rgb(var(--accent)) 24%, transparent);
+  color: rgb(var(--ink-strong));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
 }
 
 /* Scrollbars ------------------------------------------------------------- */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: rgb(var(--line-strong)) transparent;
 }
 *::-webkit-scrollbar {
   width: 9px;
@@ -51,17 +139,17 @@ textarea {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgb(var(--line-strong));
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgb(var(--muted-2));
   background-clip: content-box;
 }
 
-/* Utility ---------------------------------------------------------------- */
+/* Utilities -------------------------------------------------------------- */
 @layer components {
   .ui-select {
     -webkit-appearance: none;
@@ -73,11 +161,17 @@ textarea {
   }
 
   .panel {
-    @apply border border-slate-200/90 bg-white;
+    @apply border border-line bg-panel;
   }
 
   .hairline {
-    @apply border-slate-200/90;
+    @apply border-line;
+  }
+
+  .surface-card {
+    background: rgb(var(--panel));
+    border: 1px solid rgb(var(--line));
+    box-shadow: var(--shadow-card);
   }
 
   .grid-backdrop {
@@ -92,43 +186,78 @@ textarea {
   }
 
   .focus-ring {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 focus-visible:ring-offset-1 focus-visible:ring-offset-white;
+    @apply focus-visible:outline-none;
+  }
+  .focus-ring:focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
   }
 
   .sql-keyword {
-    @apply font-semibold text-blue-700;
+    @apply font-semibold text-accent;
   }
 
   .thin-scroll {
     scrollbar-width: thin;
   }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--muted-2));
+  }
+
+  .prose-calm p {
+    line-height: 1.7;
+  }
+
+  /* Emphasise the columns a clause actually touches. */
+  .col-focus {
+    background-color: rgb(var(--accent) / 0.07);
+  }
+
+  /* The toggle knob must stay light in both themes. */
+  .knob {
+    background-color: #ffffff;
+  }
+  .dark .knob {
+    background-color: #e2e8f0;
+  }
 }
 
-/* Monaco ---------------------------------------------------------------- */
+/* Theme transitions on the main surfaces only ----------------------------- */
+.app-surface {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+/* Monaco ----------------------------------------------------------------- */
 .monaco-editor,
 .monaco-editor .margin,
 .monaco-editor-background {
-  background-color: #ffffff !important;
+  background-color: rgb(var(--panel)) !important;
 }
 
 .monaco-editor .margin {
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid rgb(var(--line));
 }
 
 /* Highlight the current pipeline step inside the SQL editor. */
 .sql-stage-line {
-  background: rgba(59, 130, 246, 0.09);
+  background: var(--stage-line);
 }
 
 .sql-stage-gutter {
-  background: #3b82f6;
+  background: var(--stage-gutter);
   width: 3px !important;
   margin-left: 2px;
+  border-radius: 2px;
 }
 
 /* Loading skeleton ------------------------------------------------------- */
 .shimmer {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+  background: linear-gradient(90deg, rgb(var(--panel-2)) 25%, rgb(var(--panel-3)) 37%, rgb(var(--panel-2)) 63%);
   background-size: 400% 100%;
   animation: shimmer 1.4s ease infinite;
 }
@@ -139,5 +268,331 @@ textarea {
   }
   100% {
     background-position: 0 50%;
+  }
+}
+
+/* Dark theme utility remapping ------------------------------------------
+ * The app was built on Tailwind's slate palette. Instead of rewriting every
+ * component, these rules translate the neutral + semantic utilities into the
+ * dark tokens. Status dots (500/600) intentionally stay vivid.
+ * ----------------------------------------------------------------------- */
+
+.dark .bg-white,
+.dark .bg-white\/80,
+.dark .bg-white\/70,
+.dark .bg-white\/60,
+.dark .bg-white\/50 {
+  background-color: rgb(var(--panel));
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-50\/95,
+.dark .bg-slate-50\/70,
+.dark .bg-slate-50\/60,
+.dark .bg-slate-50\/50,
+.dark .bg-slate-50\/40 {
+  background-color: rgb(var(--panel-2));
+}
+
+.dark .bg-slate-100 {
+  background-color: rgb(var(--panel-3));
+}
+
+.dark .bg-slate-200,
+.dark .bg-slate-200\/80 {
+  background-color: rgb(var(--line-strong));
+}
+
+.dark .bg-slate-300 {
+  background-color: #475569;
+}
+
+.dark .bg-\[\#f6f8fb\],
+.dark .bg-\[\#f7f9fc\],
+.dark .bg-\[\#f8fafc\] {
+  background-color: rgb(var(--app));
+}
+
+.dark .bg-slate-900,
+.dark .bg-slate-900\/90 {
+  background-color: #080d18;
+}
+
+.dark .border-slate-50,
+.dark .border-slate-100 {
+  border-color: rgb(var(--line));
+}
+
+.dark .border-slate-200,
+.dark .border-slate-200\/90,
+.dark .border-slate-200\/80 {
+  border-color: rgb(var(--line));
+}
+
+.dark .border-slate-300 {
+  border-color: rgb(var(--line-strong));
+}
+
+.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgb(var(--line));
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: rgb(var(--ink-strong));
+}
+
+.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+.dark .text-slate-600 {
+  color: #b8c4d6;
+}
+
+.dark .text-slate-500 {
+  color: rgb(var(--muted));
+}
+
+.dark .text-slate-400 {
+  color: rgb(var(--muted-2));
+}
+
+.dark .text-slate-300 {
+  color: #5c6b82;
+}
+
+.dark ::placeholder {
+  color: rgb(var(--muted-2));
+}
+
+/* Semantic pastels */
+.dark .bg-blue-50,
+.dark .bg-blue-50\/70,
+.dark .bg-blue-50\/60,
+.dark .bg-blue-50\/50,
+.dark .bg-blue-50\/40 {
+  background-color: rgba(96, 165, 250, 0.12);
+}
+.dark .bg-indigo-50,
+.dark .bg-indigo-50\/70,
+.dark .bg-indigo-50\/60,
+.dark .bg-indigo-50\/50,
+.dark .bg-indigo-50\/40 {
+  background-color: rgba(129, 140, 248, 0.12);
+}
+.dark .bg-violet-50 {
+  background-color: rgba(167, 139, 250, 0.12);
+}
+.dark .bg-emerald-50,
+.dark .bg-emerald-50\/70,
+.dark .bg-emerald-50\/60,
+.dark .bg-emerald-50\/40,
+.dark .bg-emerald-50\/30 {
+  background-color: rgba(52, 211, 153, 0.11);
+}
+.dark .bg-rose-50,
+.dark .bg-rose-50\/70,
+.dark .bg-rose-50\/60,
+.dark .bg-rose-50\/50,
+.dark .bg-rose-50\/30 {
+  background-color: rgba(251, 113, 133, 0.11);
+}
+.dark .bg-amber-50,
+.dark .bg-amber-50\/70,
+.dark .bg-amber-50\/60 {
+  background-color: rgba(251, 191, 36, 0.1);
+}
+.dark .bg-teal-50 {
+  background-color: rgba(45, 212, 191, 0.11);
+}
+
+.dark .bg-blue-100 {
+  background-color: rgba(96, 165, 250, 0.2);
+}
+.dark .bg-indigo-100 {
+  background-color: rgba(129, 140, 248, 0.2);
+}
+.dark .bg-violet-100 {
+  background-color: rgba(167, 139, 250, 0.2);
+}
+.dark .bg-emerald-100 {
+  background-color: rgba(52, 211, 153, 0.18);
+}
+.dark .bg-rose-100 {
+  background-color: rgba(251, 113, 133, 0.18);
+}
+.dark .bg-amber-100 {
+  background-color: rgba(251, 191, 36, 0.18);
+}
+.dark .bg-teal-100 {
+  background-color: rgba(45, 212, 191, 0.18);
+}
+
+.dark .border-blue-100,
+.dark .border-blue-200,
+.dark .border-blue-300 {
+  border-color: rgba(96, 165, 250, 0.34);
+}
+.dark .border-indigo-100,
+.dark .border-indigo-200 {
+  border-color: rgba(129, 140, 248, 0.34);
+}
+.dark .border-violet-100,
+.dark .border-violet-200 {
+  border-color: rgba(167, 139, 250, 0.34);
+}
+.dark .border-emerald-100,
+.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.3);
+}
+.dark .border-rose-100,
+.dark .border-rose-200 {
+  border-color: rgba(251, 113, 133, 0.3);
+}
+.dark .border-amber-100,
+.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.3);
+}
+.dark .border-teal-100,
+.dark .border-teal-200 {
+  border-color: rgba(45, 212, 191, 0.3);
+}
+
+.dark .text-blue-800,
+.dark .text-blue-700 {
+  color: #93c5fd;
+}
+.dark .text-blue-600,
+.dark .text-blue-500 {
+  color: #a5b4fc;
+}
+.dark .text-blue-400 {
+  color: #bfdbfe;
+}
+.dark .text-indigo-800,
+.dark .text-indigo-700 {
+  color: #c7d2fe;
+}
+.dark .text-indigo-600,
+.dark .text-indigo-500 {
+  color: #a5b4fc;
+}
+.dark .text-violet-700,
+.dark .text-violet-600 {
+  color: #c4b5fd;
+}
+.dark .text-violet-500,
+.dark .text-violet-400 {
+  color: #ddd6fe;
+}
+.dark .text-emerald-900\/80,
+.dark .text-emerald-800,
+.dark .text-emerald-700 {
+  color: #86efac;
+}
+.dark .text-emerald-600,
+.dark .text-emerald-500 {
+  color: #4ade80;
+}
+.dark .text-rose-700,
+.dark .text-rose-600 {
+  color: #fda4af;
+}
+.dark .text-rose-500 {
+  color: #fb7185;
+}
+.dark .text-amber-800,
+.dark .text-amber-700 {
+  color: #fde68a;
+}
+.dark .text-amber-600,
+.dark .text-amber-500 {
+  color: #fbbf24;
+}
+.dark .text-amber-400 {
+  color: #fcd34d;
+}
+.dark .text-teal-700,
+.dark .text-teal-600 {
+  color: #5eead4;
+}
+
+.dark .ring-slate-200,
+.dark .ring-slate-200\/80,
+.dark .ring-slate-200\/70 {
+  --tw-ring-color: rgb(var(--line-strong));
+}
+.dark .ring-blue-100,
+.dark .ring-blue-100\/70 {
+  --tw-ring-color: rgba(129, 140, 248, 0.35);
+}
+.dark .ring-white {
+  --tw-ring-color: rgb(var(--panel));
+}
+
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-slate-50\/70:hover,
+.dark .hover\:bg-slate-50\/60:hover {
+  background-color: rgb(var(--panel-2));
+}
+.dark .hover\:bg-slate-100:hover,
+.dark .hover\:bg-slate-200:hover {
+  background-color: rgb(var(--panel-3));
+}
+.dark .hover\:bg-blue-50:hover,
+.dark .hover\:bg-blue-50\/60:hover,
+.dark .hover\:bg-blue-50\/50:hover {
+  background-color: rgba(129, 140, 248, 0.16);
+}
+.dark .hover\:bg-blue-100:hover {
+  background-color: rgba(96, 165, 250, 0.22);
+}
+.dark .hover\:bg-emerald-50:hover,
+.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(52, 211, 153, 0.16);
+}
+.dark .hover\:bg-rose-100:hover {
+  background-color: rgba(251, 113, 133, 0.18);
+}
+.dark .hover\:text-slate-900:hover,
+.dark .hover\:text-slate-800:hover {
+  color: rgb(var(--ink-strong));
+}
+.dark .hover\:text-blue-600:hover {
+  color: #a5b4fc;
+}
+.dark .hover\:text-rose-500:hover,
+.dark .hover\:text-rose-600:hover {
+  color: #fda4af;
+}
+.dark .hover\:border-slate-300:hover {
+  border-color: rgb(var(--line-strong));
+}
+.dark .hover\:border-blue-300:hover {
+  border-color: rgba(129, 140, 248, 0.5);
+}
+
+.dark .group:hover .group-hover\:bg-blue-50 {
+  background-color: rgba(129, 140, 248, 0.14);
+}
+.dark .group:hover .group-hover\:text-blue-600,
+.dark .group:hover .group-hover\:text-blue-500 {
+  color: #a5b4fc;
+}
+.dark .group:hover .group-hover\:border-blue-200 {
+  border-color: rgba(129, 140, 248, 0.4);
+}
+
+/* Reduced motion --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

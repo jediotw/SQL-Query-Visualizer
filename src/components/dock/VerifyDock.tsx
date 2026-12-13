@@ -44,9 +44,9 @@ const STATUS_META: Record<
     label: 'Not verified',
     tone: 'slate',
     icon: MinusCircle,
-    color: 'text-slate-600',
-    bg: 'bg-slate-50/60',
-    border: 'border-slate-200',
+    color: 'text-ink',
+    bg: 'bg-panel-2/60',
+    border: 'border-line',
   },
 }
 
@@ -79,24 +79,24 @@ export function VerifyDock() {
     return (
       <div className="flex h-full flex-col gap-2 overflow-y-auto p-2.5">
         <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold text-amber-800">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-800">
             <AlertTriangle size={12} /> Executed, but not visualizable
           </div>
-          <p className="mt-1 text-[10px] leading-4 text-amber-800/80">
+          <p className="mt-1 text-[11px] leading-4 text-amber-800/80">
             {editorMeta.error ??
               editorMeta.unsupported[0] ??
               traceError ??
               'This statement is outside the animated SQL subset.'}
           </p>
           {raw && (
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-[9px] text-amber-700">
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-amber-700">
               <Badge tone="amber">raw SQLite</Badge>
               <span>{plural(raw.rows.length, 'row')}</span>
               <span>·</span>
               <span>{plural(raw.columns.length, 'column')}</span>
             </div>
           )}
-          <p className="mt-1.5 text-[9px] leading-4 text-amber-700/70">
+          <p className="mt-1.5 text-[10px] leading-4 text-amber-700/70">
             There is no logical trace to compare against, so the studio does not claim verification. Use the Result tab
             to inspect the real rows returned by SQLite.
           </p>
@@ -115,9 +115,9 @@ export function VerifyDock() {
 
   return (
     <div className="flex h-full flex-col overflow-y-auto">
-      <div className="flex items-center gap-2 border-b border-slate-100 px-3 py-1.5">
-        <ShieldCheck size={12} className="text-slate-400" />
-        <span className="text-[10px] font-semibold text-slate-700">SQLite verification</span>
+      <div className="flex items-center gap-2 border-b border-line px-3 py-1.5">
+        <ShieldCheck size={12} className="text-muted-2" />
+        <span className="text-[11px] font-semibold text-ink">SQLite verification</span>
         <Badge tone={meta.tone} dot className="ml-auto">
           {meta.label}
         </Badge>
@@ -128,23 +128,23 @@ export function VerifyDock() {
           <div className={cn('flex items-center gap-1.5 text-[11px] font-semibold', meta.color)}>
             <Icon size={13} /> {meta.label}
           </div>
-          <p className="mt-1 text-[10px] leading-[1.65] text-slate-600">{validation.message}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-[9px]">
-            <span className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-slate-600">
+          <p className="mt-1 text-[11px] leading-[1.65] text-ink">{validation.message}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px]">
+            <span className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-ink">
               pipeline: {validation.pipelineRowCount ?? trace.finalRows.length} rows
             </span>
-            <span className="rounded-md border border-slate-200 bg-white px-1.5 py-0.5 font-mono text-slate-600">
+            <span className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-ink">
               SQLite: {validation.sqliteRowCount ?? '—'} rows
             </span>
-            <span className="inline-flex items-center gap-1 text-slate-400">
+            <span className="inline-flex items-center gap-1 text-muted-2">
               <Database size={9} /> sql.js {mode === 'editor' ? '· editor SQL' : '· generated SQL'}
             </span>
           </div>
           {validation.details && validation.details.length > 0 && (
             <ul className="mt-2 space-y-1">
               {validation.details.map((detail) => (
-                <li key={detail} className="flex items-start gap-1.5 text-[9px] leading-4 text-slate-500">
-                  <Info size={9} className="mt-0.5 shrink-0 text-slate-400" />
+                <li key={detail} className="flex items-start gap-1.5 text-[10px] leading-4 text-muted">
+                  <Info size={9} className="mt-0.5 shrink-0 text-muted-2" />
                   {detail}
                 </li>
               ))}
@@ -154,7 +154,7 @@ export function VerifyDock() {
 
         {sqliteColumns && sqliteRows && sqliteRows.length > 0 && (
           <div>
-            <div className="mb-1 flex items-center gap-1.5 px-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+            <div className="mb-1 flex items-center gap-1.5 px-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-2">
               <Database size={10} /> Rows returned by SQLite
             </div>
             <ResultTable columns={sqliteColumns} rows={sqliteRows} compact maxHeight="190px" />
@@ -163,12 +163,12 @@ export function VerifyDock() {
 
         {trace.warnings.length > 0 && (
           <div className="rounded-lg border border-amber-200 bg-amber-50/60 p-2.5">
-            <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-amber-700">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-amber-700">
               <AlertTriangle size={10} /> Query caveats
             </div>
             <ul className="mt-1 space-y-1">
               {trace.warnings.map((warning) => (
-                <li key={warning} className="text-[9px] leading-4 text-amber-800">
+                <li key={warning} className="text-[10px] leading-4 text-amber-800">
                   {warning}
                 </li>
               ))}
@@ -177,13 +177,13 @@ export function VerifyDock() {
         )}
 
         {trace.engineNotes.length > 0 && (
-          <div className="rounded-lg border border-slate-200 bg-white p-2.5">
-            <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+          <div className="rounded-lg border border-line bg-panel p-2.5">
+            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-muted-2">
               <Info size={10} /> Execution notes
             </div>
             <ul className="mt-1 space-y-1">
               {trace.engineNotes.map((note) => (
-                <li key={note} className="text-[9px] leading-4 text-slate-500">
+                <li key={note} className="text-[10px] leading-4 text-muted">
                   {note}
                 </li>
               ))}
@@ -191,7 +191,7 @@ export function VerifyDock() {
           </div>
         )}
 
-        <div className="flex items-start gap-1.5 px-1 text-[9px] leading-4 text-slate-400">
+        <div className="flex items-start gap-1.5 px-1 text-[10px] leading-4 text-muted-2">
           <ShieldCheck size={11} className="mt-0.5 shrink-0" />
           Verification compares row multisets and values. Ties in ORDER BY may legitimately appear in a different order,
           and the visualization is a logical relational pipeline rather than a physical query plan.

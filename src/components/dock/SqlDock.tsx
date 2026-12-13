@@ -9,6 +9,7 @@ import { Badge, Button, Spinner, Tooltip, cn } from '../ui'
 
 export function SqlDock() {
   const mode = useStudio((s) => s.mode)
+  const theme = useStudio((s) => s.theme)
   const trace = useStudio((s) => s.trace)
   const spec = useStudio((s) => s.spec)
   const activeStageIndex = useStudio((s) => s.activeStageIndex)
@@ -74,10 +75,10 @@ export function SqlDock() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 px-3 py-1.5">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-1.5">
         <div className="flex items-center gap-1.5">
-          <Code2 size={12} className="text-slate-400" />
-          <span className="text-[10px] font-semibold text-slate-700">{editable ? 'SQL editor' : 'Generated SQL'}</span>
+          <Code2 size={12} className="text-muted-2" />
+          <span className="text-[11px] font-semibold text-ink">{editable ? 'SQL editor' : 'Generated SQL'}</span>
           {editable ? (
             <Badge tone={editorMeta.dirty ? 'amber' : 'blue'}>{editorMeta.dirty ? 'unsaved' : 'editable'}</Badge>
           ) : (
@@ -86,13 +87,13 @@ export function SqlDock() {
         </div>
         <div className="ml-auto flex items-center gap-1">
           <Tooltip label="Copy the SQL">
-            <Button variant="ghost" size="icon-sm" className="text-slate-400" onClick={copy} disabled={!sql.trim()}>
+            <Button variant="ghost" size="icon-sm" className="text-muted-2" onClick={copy} disabled={!sql.trim()}>
               <Copy size={12} />
             </Button>
           </Tooltip>
           {editable ? (
             <>
-              <Button variant="ghost" size="xs" className="text-slate-500" onClick={loadBuilderSql}>
+              <Button variant="ghost" size="xs" className="text-muted" onClick={loadBuilderSql}>
                 <RotateCcw size={11} /> Builder SQL
               </Button>
               <Button variant="primary" size="xs" onClick={() => void runEditor()} disabled={!sql.trim()}>
@@ -100,7 +101,7 @@ export function SqlDock() {
               </Button>
             </>
           ) : (
-            <Button variant="secondary" size="xs" className="bg-white" onClick={() => setMode('editor')}>
+            <Button variant="secondary" size="xs" onClick={() => setMode('editor')}>
               <Sparkles size={11} /> Edit in SQL
             </Button>
           )}
@@ -108,22 +109,22 @@ export function SqlDock() {
       </div>
 
       {editable && (editorMeta.error || editorMeta.unsupported.length > 0 || editorMeta.notes.length > 0) && (
-        <div className="max-h-[92px] space-y-1 overflow-y-auto border-b border-slate-100 bg-slate-50/60 px-3 py-1.5">
+        <div className="max-h-[92px] space-y-1 overflow-y-auto border-b border-line bg-panel-2/60 px-3 py-1.5">
           {editorMeta.error && (
-            <div className="flex items-start gap-1.5 text-[9px] leading-4 text-rose-700">
+            <div className="flex items-start gap-1.5 text-[10px] leading-4 text-rose-700">
               <ShieldAlert size={11} className="mt-0.5 shrink-0" />
               <span>{editorMeta.error}</span>
             </div>
           )}
           {editorMeta.unsupported.map((item) => (
-            <div key={item} className="flex items-start gap-1.5 text-[9px] leading-4 text-amber-700">
+            <div key={item} className="flex items-start gap-1.5 text-[10px] leading-4 text-amber-700">
               <ShieldAlert size={11} className="mt-0.5 shrink-0" />
               <span>{item}</span>
             </div>
           ))}
           {editorMeta.notes.map((note) => (
-            <div key={note} className="flex items-start gap-1.5 text-[9px] leading-4 text-slate-500">
-              <Info size={11} className="mt-0.5 shrink-0 text-slate-400" />
+            <div key={note} className="flex items-start gap-1.5 text-[10px] leading-4 text-muted">
+              <Info size={11} className="mt-0.5 shrink-0 text-muted-2" />
               <span>{note}</span>
             </div>
           ))}
@@ -134,10 +135,10 @@ export function SqlDock() {
         <Editor
           height="100%"
           language="sql"
-          theme="studio-light"
+          theme={theme === 'dark' ? 'studio-dark' : 'studio-light'}
           value={sql}
           loading={
-            <div className="flex h-full items-center justify-center gap-2 text-[10px] text-slate-400">
+            <div className="flex h-full items-center justify-center gap-2 text-[10px] text-muted-2">
               <Spinner /> Loading the SQL editor…
             </div>
           }
@@ -157,8 +158,8 @@ export function SqlDock() {
             domReadOnly: !editable,
             minimap: { enabled: false },
             fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
-            fontSize: 12,
-            lineHeight: 19,
+            fontSize: 13,
+            lineHeight: 21,
             scrollBeyondLastLine: false,
             automaticLayout: true,
             padding: { top: 8, bottom: 8 },
@@ -177,14 +178,14 @@ export function SqlDock() {
           }}
         />
         {!sql.trim() && (
-          <div className="pointer-events-none absolute left-16 top-9 text-[11px] text-slate-400">
+          <div className="pointer-events-none absolute left-16 top-9 text-[12px] text-muted-2">
             Write a SELECT statement, or load the builder’s SQL.
           </div>
         )}
         <div
           className={cn(
-            'pointer-events-none absolute bottom-1 right-3 rounded bg-white/80 px-1.5 py-0.5 font-mono text-[8px] text-slate-400',
-            editable ? 'text-slate-400' : 'text-slate-300',
+            'pointer-events-none absolute bottom-1 right-3 rounded bg-panel/80 px-1.5 py-0.5 font-mono text-[9px] text-muted-2',
+            editable ? 'text-muted-2' : 'text-muted-2',
           )}
         >
           {editable ? '⌘/Ctrl + Enter to run' : 'switch modes in the header to edit'}

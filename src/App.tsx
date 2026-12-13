@@ -1,11 +1,14 @@
 import { useEffect } from 'react'
+import { MotionConfig } from 'framer-motion'
 import { useStudio } from './store/studio'
 import SetupScreen from './components/SetupScreen'
 import { Studio } from './components/Studio'
 import { Toast } from './components/Toast'
+import { applyMonacoTheme, setupMonaco } from './monaco'
 
 export default function App() {
   const appStage = useStudio((s) => s.appStage)
+  const theme = useStudio((s) => s.theme)
   const isPlaying = useStudio((s) => s.isPlaying)
   const playbackSpeed = useStudio((s) => s.playbackSpeed)
 
@@ -13,6 +16,17 @@ export default function App() {
     document.title =
       appStage === 'setup' ? 'SQL Visual Learning Studio' : 'Query Studio · SQL Visual Learning Studio'
   }, [appStage])
+
+  // Keep the document class and Monaco palette in sync with the store. The
+  // class is toggled here (not only in CSS) so every token, including portals,
+  // inherits the correct theme.
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('dark', theme === 'dark')
+    root.style.colorScheme = theme
+    setupMonaco()
+    applyMonacoTheme(theme)
+  }, [theme])
 
   useEffect(() => {
     if (!isPlaying) return
@@ -34,9 +48,9 @@ export default function App() {
   }, [isPlaying, playbackSpeed])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {appStage === 'setup' ? <SetupScreen /> : <Studio />}
       <Toast />
-    </>
+    </MotionConfig>
   )
 }
