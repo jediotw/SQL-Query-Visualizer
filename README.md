@@ -100,6 +100,20 @@ npm run test      # Run the engine test suite
 npm run preview   # Preview a production build
 ```
 
+## Deploy
+
+The app is a static Vite SPA with no backend, API routes, or environment variables.
+
+### Vercel
+
+Import the repository at [vercel.com/new](https://vercel.com/new). `vercel.json` pins the framework to Vite, the build command to `npm run build`, and the output directory to `dist`. Set the project's Node.js version to 22.x; no environment variables are needed.
+
+### GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds and publishes the app on every push to `main`. Enable it under **Settings → Pages → Build and deployment → Source: GitHub Actions**, then visit https://jediotw.github.io/sql-visual-studio/.
+
+Production builds use relative asset paths, so the same output works at a domain root (Vercel) and under a repository subpath (GitHub Pages).
+
 ## Testing
 
 The engine suite covers NULL semantics, every join type, grouping and aggregates, DISTINCT/LIMIT/OFFSET, SQL import, unsupported-syntax reporting, and SQLite result verification for every challenge reference query.

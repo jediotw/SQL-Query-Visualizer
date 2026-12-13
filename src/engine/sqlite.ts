@@ -16,7 +16,9 @@ export async function getSqlJs(): Promise<SqlJsStatic> {
   if (sqlModule) return sqlModule
   if (!sqlModulePromise) {
     const locateFile = (file: string) => {
-      if (typeof window !== 'undefined') return `/sql-wasm.wasm`
+      // BASE_URL is './' in production builds, so this resolves correctly both
+      // at a domain root and under a subpath such as GitHub Pages.
+      if (typeof window !== 'undefined') return `${import.meta.env.BASE_URL}sql-wasm.wasm`
       if (typeof process !== 'undefined') return `${process.cwd()}/node_modules/sql.js/dist/${file}`
       return `/node_modules/sql.js/dist/${file}`
     }
