@@ -24,7 +24,7 @@ import {
 import { CHALLENGES, type Challenge } from '../lib/challenges'
 import { getTableSchema } from '../data/schema'
 
-export type AppStage = 'setup' | 'studio'
+export type AppStage = 'landing' | 'setup' | 'studio'
 export type InspectorTab = 'reason' | 'row' | 'practice' | 'compare'
 export type BuilderTab = 'build' | 'schema'
 export type DockTab = 'sql' | 'result' | 'verify'
@@ -110,8 +110,10 @@ interface StudioState {
   setSetupTableCount: (count: number) => void
   setSetupSeedText: (text: string) => void
   regenerateSetup: (seed?: number) => void
+  openSetup: () => void
   startStudio: () => void
   backToSetup: () => void
+  backToLanding: () => void
   regenerateStudioData: () => void
 
   chooseStartTable: (table: string) => void
@@ -377,7 +379,7 @@ function withDataset(
 }
 
 export const useStudio = create<StudioState>()((set, get) => ({
-  appStage: 'setup',
+  appStage: 'landing',
   theme: resolveInitialTheme(),
   setup: {
     tableCount: initialTableCount,
@@ -462,6 +464,8 @@ export const useStudio = create<StudioState>()((set, get) => ({
     set({ setup: { ...state.setup, seedText: String(resolvedSeed), dataset } })
   },
 
+  openSetup: () => set({ appStage: 'setup' }),
+
   startStudio: () => {
     const state = get()
     set({
@@ -506,6 +510,8 @@ export const useStudio = create<StudioState>()((set, get) => ({
       isPlaying: false,
     })
   },
+
+  backToLanding: () => set({ appStage: 'landing', isPlaying: false }),
 
   regenerateStudioData: () => {
     const state = get()

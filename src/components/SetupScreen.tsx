@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import {
+  ArrowLeft,
   ArrowRight,
   Binary,
   Database,
@@ -52,6 +53,7 @@ export default function SetupScreen() {
   const setSetupSeedText = useStudio((s) => s.setSetupSeedText)
   const regenerateSetup = useStudio((s) => s.regenerateSetup)
   const startStudio = useStudio((s) => s.startStudio)
+  const backToLanding = useStudio((s) => s.backToLanding)
 
   const [previewTable, setPreviewTable] = useState<string>(setup.dataset.tableOrder[0])
   const dataset = setup.dataset
@@ -80,6 +82,9 @@ export default function SetupScreen() {
             </div>
             <div className="flex items-center gap-2">
               <ThemeToggle />
+              <Button variant="ghost" size="sm" onClick={backToLanding} className="gap-1.5">
+                <ArrowLeft size={13} /> Back
+              </Button>
               <span className="hidden items-center gap-1.5 text-[11px] text-muted sm:flex">
                 <ShieldCheck size={13} className="text-emerald-500" />
                 SQLite-verified
@@ -145,7 +150,10 @@ export default function SetupScreen() {
             className="mt-10 grid gap-4 lg:grid-cols-[340px_1fr]"
           >
             <div className="rounded-2xl border border-line bg-panel p-5 shadow-card">
-              <SectionLabel>Choose your dataset</SectionLabel>
+              <div className="flex items-center justify-between gap-3">
+                <SectionLabel>Choose your dataset</SectionLabel>
+                <Badge tone="blue">Step 2</Badge>
+              </div>
               <p className="mt-1.5 text-xs leading-5 text-muted">
                 The same fixed Bookstore schema grows in dependency order. Start small or expose all four tables.
               </p>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import { useStudio } from './store/studio'
+import LandingScreen from './components/LandingScreen'
 import SetupScreen from './components/SetupScreen'
 import { Studio } from './components/Studio'
 import { Toast } from './components/Toast'
@@ -14,7 +15,9 @@ export default function App() {
 
   useEffect(() => {
     document.title =
-      appStage === 'setup' ? 'SQL Visual Learning Studio' : 'Query Studio · SQL Visual Learning Studio'
+      appStage === 'landing' || appStage === 'setup'
+        ? 'SQL Visual Learning Studio'
+        : 'Query Studio · SQL Visual Learning Studio'
   }, [appStage])
 
   // Keep the document class and Monaco palette in sync with the store. The
@@ -49,7 +52,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {appStage === 'setup' ? <SetupScreen /> : <Studio />}
+      {appStage === 'landing' ? (
+        <LandingScreen />
+      ) : appStage === 'setup' ? (
+        <SetupScreen />
+      ) : (
+        <Studio />
+      )}
       <Toast />
     </MotionConfig>
   )
