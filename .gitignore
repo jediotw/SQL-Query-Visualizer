@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+.vite/
+coverage/
+
+# Local environment / editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+*.local
+*.log
+
+# Test output
+test-results/
+playwright-report/
