@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Binary, Database, GitBranch, Play, ShieldCheck, Sparkles, Table2 } from 'lucide-react'
+import { ArrowRight, Database, GitBranch, Play, ShieldCheck, Sparkles, Table2 } from 'lucide-react'
 import { useStudio } from '../store/studio'
 import { Badge, Button } from './ui'
 import { ThemeToggle } from './ThemeToggle'
@@ -33,7 +33,7 @@ export default function LandingScreen() {
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-action text-white shadow-sm">
-                <Binary size={16} strokeWidth={2.4} />
+                <Database size={16} strokeWidth={2.2} aria-hidden="true" />
               </div>
               <div className="leading-tight">
                 <div className="text-[13px] font-semibold tracking-tight text-ink-strong">SQL Query Visualizer</div>

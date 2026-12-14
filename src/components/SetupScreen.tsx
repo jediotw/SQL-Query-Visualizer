@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
-  Binary,
+  Database,
   KeyRound,
   Layers,
   Link2,
@@ -50,7 +50,7 @@ export default function SetupScreen() {
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
             <div className="flex items-center gap-2.5">
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-action text-white shadow-sm">
-                <Binary size={16} strokeWidth={2.4} />
+                <Database size={16} strokeWidth={2.2} aria-hidden="true" />
               </div>
               <div className="leading-tight">
                 <div className="text-[13px] font-semibold tracking-tight text-ink-strong">SQL Query Visualizer</div>

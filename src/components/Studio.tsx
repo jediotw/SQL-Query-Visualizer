@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from 'react'
 import {
-  Binary,
   Code2,
   Database,
   PanelLeftClose,
@@ -167,7 +166,7 @@ export function Studio() {
       <header className="flex h-16 shrink-0 items-center gap-2 border-b border-line bg-panel px-4 sm:gap-4 sm:px-6">
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-            <Binary size={16} strokeWidth={2.4} />
+            <Database size={16} strokeWidth={2.2} aria-hidden="true" />
           </div>
           <div className="min-w-0 leading-tight">
             <div className="truncate text-sm font-bold tracking-tight text-ink-strong">SQL Query Visualizer</div>
