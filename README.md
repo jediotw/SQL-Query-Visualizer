@@ -1,10 +1,12 @@
-# SQL Query Studio
+# SQL Query Visualizer
+
+**Think in SQL.** Stop memorizing SQL. Start understanding it.
 
 An interactive SQL learning studio that shows **what a query does to real rows**, step by step.
 
 Instead of only printing a result table, the studio runs a SELECT statement through an instrumented relational pipeline and visualizes each logical SQL phase — FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, and LIMIT/OFFSET. Every final result is also executed against SQLite (sql.js) and compared with the visualized output.
 
-![SQL Query Studio](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![SQLite](https://img.shields.io/badge/SQLite-sql.js-003b57) ![Vite](https://img.shields.io/badge/Vite-8-646cff)
+![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![SQLite](https://img.shields.io/badge/SQLite-sql.js-003b57) ![Vite](https://img.shields.io/badge/Vite-8-646cff)
 
 ## Highlights
 
@@ -107,6 +109,8 @@ The app is a static Vite SPA with no backend, API routes, or environment variabl
 ### Vercel
 
 Import the repository at [vercel.com/new](https://vercel.com/new). `vercel.json` pins the framework to Vite, the build command to `npm run build`, and the output directory to `dist`. Set the project's Node.js version to 22.x; no environment variables are needed.
+
+The suggested repository and Vercel project name is `sql-query-visualizer`, with `sql-query-visualizer.vercel.app` as the desired deployment address if available.
 
 ### GitHub Pages
 

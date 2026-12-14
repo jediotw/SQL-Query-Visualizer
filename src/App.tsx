@@ -16,8 +16,8 @@ export default function App() {
   useEffect(() => {
     document.title =
       appStage === 'landing' || appStage === 'setup'
-        ? 'SQL Visual Learning Studio'
-        : 'Query Studio · SQL Visual Learning Studio'
+        ? 'SQL Query Visualizer – Understand SQL Execution Step by Step'
+        : 'SQL Query Visualizer'
   }, [appStage])
 
   // Keep the document class and Monaco palette in sync with the store. The

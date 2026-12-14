@@ -1,7 +1,7 @@
 {
-  "name": "sql-visual-studio",
+  "name": "sql-query-visualizer",
   "version": "1.0.0",
-  "description": "",
+  "description": "Understand SQL execution step by step.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

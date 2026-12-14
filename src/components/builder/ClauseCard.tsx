@@ -50,7 +50,7 @@ export function ClauseCard({
       <button
         type="button"
         onClick={onFocus}
-        className="focus-ring flex w-full items-center gap-2 px-2.5 py-2 text-left"
+        className="focus-ring flex w-full items-center gap-3 px-3 py-3 text-left"
       >
         <div
           className={cn(
@@ -62,11 +62,11 @@ export function ClauseCard({
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-semibold text-ink-strong">{label}</span>
-            <span className="font-mono text-[9px] text-muted-2">step {step}</span>
+            <span className="text-xs font-bold text-ink-strong">{label}</span>
+            <span className="font-mono text-[10px] text-muted">step {step}</span>
             {applied && <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" title="Applied" />}
           </div>
-          <div className="truncate text-[10px] text-muted-2">
+          <div className="mt-0.5 truncate text-[11px] text-muted">
             {summary ?? (applied ? 'Applied' : 'Not applied')}
           </div>
         </div>
@@ -75,7 +75,7 @@ export function ClauseCard({
         </span>
       </button>
       {active && (
-        <div className="border-t border-line bg-panel-2/40 px-2.5 py-2.5">
+        <div className="border-t border-line bg-panel-2/40 px-3 py-3">
           {children}
           {onAdd && addLabel && (
             <button

@@ -1,6 +1,6 @@
 import { Code2, ShieldCheck, Table2 } from 'lucide-react'
 import { useStudio, type DockTab } from '../../store/studio'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Badge, SegmentedControl } from '../ui'
 import { StageProgress, TimelineControls } from './Timeline'
 import { SqlDock } from './SqlDock'
@@ -13,18 +13,98 @@ const TABS: Array<{ value: DockTab; label: ReactNode }> = [
   { value: 'verify', label: <><ShieldCheck size={11} /> Verify</> },
 ]
 
+const DOCK_HEIGHT_KEY = 'sql-studio-dock-height'
+const MIN_DOCK_HEIGHT = 220
+
+function maxDockHeight() {
+  return Math.max(MIN_DOCK_HEIGHT, window.innerHeight - 240)
+}
+
+function clampDockHeight(height: number) {
+  return Math.max(MIN_DOCK_HEIGHT, Math.min(height, maxDockHeight()))
+}
+
 export function Dock() {
   const dockTab = useStudio((s) => s.dockTab)
   const setDockTab = useStudio((s) => s.setDockTab)
   const trace = useStudio((s) => s.trace)
   const validation = useStudio((s) => s.validation)
   const editorRaw = useStudio((s) => s.editorRaw)
+  const [height, setHeight] = useState(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(DOCK_HEIGHT_KEY))
+      return clampDockHeight(saved >= MIN_DOCK_HEIGHT ? saved : Math.min(window.innerHeight * 0.34, 290))
+    } catch {
+      return clampDockHeight(Math.min(window.innerHeight * 0.34, 290))
+    }
+  })
+  const dragStart = useRef<{ pointerId: number; y: number; height: number } | null>(null)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(DOCK_HEIGHT_KEY, String(height))
+    } catch {
+      // The dock remains resizable when storage is unavailable.
+    }
+  }, [height])
+
+  useEffect(() => {
+    const onResize = () => setHeight((current) => clampDockHeight(current))
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 && event.pointerType !== 'touch') return
+    event.preventDefault()
+    dragStart.current = { pointerId: event.pointerId, y: event.clientY, height }
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const start = dragStart.current
+    if (start?.pointerId === event.pointerId) {
+      setHeight(clampDockHeight(start.height + start.y - event.clientY))
+    }
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step = event.shiftKey ? 40 : 16
+    const next = event.key === 'ArrowUp' ? height + step
+      : event.key === 'ArrowDown' ? height - step
+        : event.key === 'Home' ? MIN_DOCK_HEIGHT
+          : event.key === 'End' ? maxDockHeight() : null
+    if (next === null) return
+    event.preventDefault()
+    setHeight(clampDockHeight(next))
+  }
 
   const resultCount = trace?.finalRows.length ?? editorRaw.result?.rows.length ?? 0
   const verified = validation.status === 'ok'
 
   return (
-    <section className="flex h-[276px] shrink-0 flex-col border-t border-line bg-panel shadow-[0_-1px_0_rgba(15,23,42,0.02)] sm:h-[316px] lg:h-[344px]">
+    <section id="query-output-dock" style={{ height }} className="flex shrink-0 flex-col border-t border-line bg-panel shadow-[0_-1px_0_rgba(15,23,42,0.02)]">
+      <div
+        role="separator"
+        aria-label="Resize SQL, result, and verify panel"
+        aria-controls="query-output-dock"
+        aria-orientation="horizontal"
+        aria-valuemin={MIN_DOCK_HEIGHT}
+        aria-valuemax={maxDockHeight()}
+        aria-valuenow={Math.round(height)}
+        aria-valuetext={`${Math.round(height)} pixels high`}
+        tabIndex={0}
+        title="Drag or use arrow keys to resize the output panel"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={() => { dragStart.current = null }}
+        onPointerCancel={() => { dragStart.current = null }}
+        onLostPointerCapture={() => { dragStart.current = null }}
+        onKeyDown={onKeyDown}
+        className="group flex h-3 shrink-0 cursor-row-resize touch-none select-none items-center justify-center hover:bg-accent/5 focus-visible:bg-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+      >
+        <span className="h-1 w-10 rounded-full bg-line-strong transition-colors group-hover:bg-accent group-focus-visible:bg-accent" />
+      </div>
       <StageProgress />
 
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-1.5">

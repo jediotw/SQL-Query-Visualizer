@@ -29,7 +29,7 @@ export function LearningPath() {
   const hint = LEARNING_STEPS[current]?.hint ?? ''
 
   return (
-    <div className="flex items-center gap-2 border-b border-line bg-panel px-3 py-1.5 sm:px-4">
+    <div className="flex items-center gap-3 border-b border-line bg-panel px-4 py-2.5 sm:px-6">
       <span className="eyebrow hidden shrink-0 sm:inline">Learning path</span>
       <ol className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto" aria-label="Learning path">
         {LEARNING_STEPS.map((step, index) => {
@@ -42,7 +42,7 @@ export function LearningPath() {
                 aria-current={active ? 'step' : undefined}
                 title={step.hint}
                 className={cn(
-                  'inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium transition-colors sm:px-2',
+                  'inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[11px] font-semibold transition-colors sm:px-2.5',
                   active
                     ? 'border-accent-line bg-accent-weak text-accent'
                     : done

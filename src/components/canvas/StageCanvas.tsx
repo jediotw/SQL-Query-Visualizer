@@ -468,26 +468,26 @@ function WelcomeCanvas({
     reviews: 'Ratings and comments',
   }
   return (
-    <div className="h-full overflow-y-auto bg-app p-4 sm:p-6">
-      <div className="mx-auto max-w-3xl space-y-3">
-        <section className="rounded-2xl border border-line bg-panel p-5 shadow-card">
-          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-accent">
+    <div className="h-full overflow-y-auto bg-app p-5 sm:p-8">
+      <div className="mx-auto max-w-3xl space-y-4">
+        <section className="rounded-2xl border border-line bg-panel p-6 shadow-card sm:p-8">
+          <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-accent">
             <Wand2 size={13} /> Start here
           </div>
-          <h2 className="mt-2 text-[19px] font-semibold tracking-tight text-ink-strong">
+          <h2 className="mt-3 text-2xl font-bold tracking-tight text-ink-strong">
             Build your first transformation
           </h2>
-          <p className="mt-1.5 max-w-xl text-[12px] leading-5 text-muted">
+          <p className="mt-3 max-w-xl text-sm leading-6 text-muted">
             Choose a source table. The studio walks through SQL’s logical order and shows the real rows at every step.
           </p>
 
-          <ol className="mt-3 flex flex-wrap items-center gap-1" aria-label="Logical SQL order">
+          <ol className="mt-5 flex flex-wrap items-center gap-1.5" aria-label="Logical SQL order">
             {PIPELINE_ORDER.map((kind, index) => {
               const meta = STAGE_META[kind]
               const Icon = meta.icon
               return (
                 <li key={kind} className="inline-flex items-center gap-1">
-                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-panel-2 px-1.5 py-0.5 text-[9px] font-medium text-muted">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-line bg-panel-2 px-2 py-1 text-[10px] font-semibold text-muted">
                     <Icon size={9} className={meta.text} strokeWidth={2.4} />
                     {meta.label}
                   </span>
@@ -499,20 +499,20 @@ function WelcomeCanvas({
             })}
           </ol>
 
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {datasetTables.map((table) => (
               <button
                 key={table}
                 type="button"
                 onClick={() => onStart(table)}
-                className="focus-ring group flex items-center gap-2.5 rounded-xl border border-line bg-panel px-3 py-2.5 text-left shadow-card transition-colors hover:border-accent-line hover:bg-accent-weak"
+                className="focus-ring group flex items-center gap-3 rounded-xl border border-line bg-panel px-4 py-4 text-left shadow-card transition-colors hover:border-accent-line hover:bg-accent-weak"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-panel-2 text-muted transition-colors group-hover:border-accent-line group-hover:bg-panel group-hover:text-accent">
                   <Table2 size={15} />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[12px] font-semibold text-ink">{table}</span>
-                  <span className="block text-[10px] text-muted-2">
+                  <span className="block font-mono text-sm font-semibold text-ink">{table}</span>
+                  <span className="mt-1 block text-xs text-muted">
                     {labels[table] ?? 'Table'} · {rowCounts[table] ?? 0} rows
                   </span>
                 </span>

@@ -28,10 +28,10 @@ export function InspectorPanel() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-panel">
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-4">
         <div className="min-w-0">
-          <div className="text-[13px] font-semibold tracking-tight text-ink-strong">Reasoning inspector</div>
-          <div className="mt-0.5 flex min-w-0 items-center gap-1 text-[10px] text-muted-2">
+          <div className="text-sm font-semibold tracking-tight text-ink-strong">Reasoning inspector</div>
+          <div className="mt-1 flex min-w-0 items-center gap-1 text-[11px] text-muted">
             {stage && Icon && meta ? (
               <>
                 <span className={cn('flex h-3.5 w-3.5 items-center justify-center rounded', meta.soft, meta.text)}>
@@ -53,11 +53,11 @@ export function InspectorPanel() {
         )}
       </div>
 
-      <div className="border-b border-line px-2 py-1.5">
+      <div className="border-b border-line px-3 py-3">
         <SegmentedControl full size="sm" value={inspectorTab} onChange={setInspectorTab} options={TABS} />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2.5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {inspectorTab === 'reason' && <ReasoningPanel />}
         {inspectorTab === 'row' && <RowPanel />}
         {inspectorTab === 'practice' && <PracticePanel />}

@@ -164,14 +164,14 @@ export function Studio() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-app">
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-line bg-panel px-3 sm:gap-3 sm:px-4">
+      <header className="flex h-16 shrink-0 items-center gap-2 border-b border-line bg-panel px-4 sm:gap-4 sm:px-6">
         <div className="flex min-w-0 shrink-0 items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
             <Binary size={16} strokeWidth={2.4} />
           </div>
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-[13px] font-semibold tracking-tight text-ink-strong">Query Studio</div>
-            <div className="hidden truncate text-[10px] font-medium uppercase tracking-[0.12em] text-muted-2 sm:block">
+            <div className="truncate text-sm font-bold tracking-tight text-ink-strong">SQL Query Visualizer</div>
+            <div className="hidden truncate text-[11px] font-medium tracking-wide text-muted sm:block">
               Bookstore · {dataset.tableOrder.length} table{dataset.tableOrder.length === 1 ? '' : 's'} ·{' '}
               {totalRows.toLocaleString()} rows
             </div>

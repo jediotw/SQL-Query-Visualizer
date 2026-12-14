@@ -229,14 +229,14 @@ export function BuilderPanel() {
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-panel">
-      <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-4">
         <div className="flex items-center gap-2">
           <div className="flex h-6 w-6 items-center justify-center rounded-md bg-action text-white">
             <Search size={12} />
           </div>
           <div>
-            <div className="text-[12px] font-semibold tracking-tight text-ink-strong">Query builder</div>
-            <div className="text-[9px] uppercase tracking-[0.14em] text-muted-2">Logical order</div>
+            <div className="text-sm font-semibold tracking-tight text-ink-strong">Query builder</div>
+            <div className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-muted">Logical order</div>
           </div>
         </div>
         <Tooltip label="Reset the query">
@@ -246,7 +246,7 @@ export function BuilderPanel() {
         </Tooltip>
       </div>
 
-      <div className="border-b border-line px-3 py-2">
+      <div className="border-b border-line px-4 py-3">
         <SegmentedControl
           full
           size="sm"
@@ -259,7 +259,7 @@ export function BuilderPanel() {
         />
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-2.5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
         {builderTab === 'schema' ? (
           <SchemaExplorer
             dataset={dataset}
@@ -300,7 +300,7 @@ export function BuilderPanel() {
             >
               {!spec.from ? (
                 <div className="space-y-1.5">
-                  <div className="px-0.5 text-[10px] leading-4 text-muted">
+                  <div className="px-0.5 text-xs leading-5 text-muted">
                     Every query starts with a relation. Choose the table whose rows should enter the pipeline.
                   </div>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -313,13 +313,13 @@ export function BuilderPanel() {
                           key={tableName}
                           type="button"
                           onClick={() => changeTable(tableName)}
-                          className="rounded-lg border border-line bg-panel px-2 py-2 text-left shadow-sm transition-all hover:border-accent-line hover:shadow-card"
+                          className="rounded-lg border border-line bg-panel px-3 py-3 text-left shadow-sm transition-all hover:border-accent-line hover:shadow-card"
                         >
                           <div className="flex items-center gap-1.5">
                             <Table2 size={11} className="text-accent" />
-                            <span className="font-mono text-[10px] font-semibold text-ink">{tableName}</span>
+                            <span className="font-mono text-xs font-semibold text-ink">{tableName}</span>
                           </div>
-                          <div className="mt-0.5 text-[9px] text-muted-2">
+                          <div className="mt-1 text-[11px] text-muted">
                             {rows} rows · {schema.columns.length} cols
                           </div>
                         </button>
