@@ -467,10 +467,10 @@ function ReasoningEmpty() {
   ]
   return (
     <div className="space-y-2.5">
-      <div className="rounded-xl border border-dashed border-line bg-panel-2/40 px-4 py-8 text-center">
+      <div className="rounded-xl border border-dashed border-line bg-panel-2/40 px-5 py-10 text-center">
         <BookOpen size={22} className="mx-auto text-muted-2" />
-        <div className="mt-2 text-[13px] font-semibold text-ink">No step to explain yet</div>
-        <div className="mx-auto mt-1 max-w-[15rem] text-[11px] leading-5 text-muted-2">
+        <div className="mt-3 text-sm font-semibold text-ink">No step to explain yet</div>
+        <div className="mx-auto mt-2 max-w-[16rem] text-xs leading-5 text-muted">
           Choose a table and build a query. Every transformation will get a grounded explanation here.
         </div>
       </div>

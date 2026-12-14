@@ -53,9 +53,9 @@ export default function SetupScreen() {
                 <Binary size={16} strokeWidth={2.4} />
               </div>
               <div className="leading-tight">
-                <div className="text-[13px] font-semibold tracking-tight text-ink-strong">Query Studio</div>
+                <div className="text-[13px] font-semibold tracking-tight text-ink-strong">SQL Query Visualizer</div>
                 <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-2">
-                  Relational reasoning lab
+                  Think in SQL
                 </div>
               </div>
             </div>

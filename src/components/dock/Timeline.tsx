@@ -79,7 +79,7 @@ export function StageProgress() {
         role="list"
         aria-label="SQL logical pipeline"
         onKeyDown={moveFocus}
-        className="thin-scroll flex items-stretch gap-0.5 overflow-x-auto px-2 py-1.5"
+        className="thin-scroll flex items-stretch gap-1 overflow-x-auto px-3 py-2"
       >
         {tiles.map((tile, index) => {
           const meta = STAGE_META[tile.kind]
@@ -116,7 +116,7 @@ export function StageProgress() {
                 }
                 title={tooltip}
                 className={cn(
-                  'focus-ring group flex h-[52px] min-w-[108px] shrink-0 flex-col items-start justify-center gap-0.5 rounded-xl border px-2 text-left transition-colors sm:min-w-[120px]',
+                  'focus-ring group flex h-[60px] min-w-[130px] shrink-0 flex-col items-start justify-center gap-0.5 rounded-xl border px-3 text-left transition-colors sm:min-w-[150px]',
                   active && 'border-accent-line bg-accent-weak shadow-sm',
                   completed && 'border-line bg-panel hover:border-line-strong',
                   tile.state === 'upcoming' && 'border-line bg-panel/60 hover:border-line-strong',
@@ -135,7 +135,7 @@ export function StageProgress() {
                   </span>
                   <span
                     className={cn(
-                      'truncate font-mono text-[10px] font-semibold uppercase tracking-wide',
+                      'truncate font-mono text-[11px] font-semibold uppercase tracking-wide',
                       active ? 'text-accent' : completed ? 'text-ink' : 'text-muted-2',
                     )}
                   >
@@ -144,7 +144,7 @@ export function StageProgress() {
                   {completed && <Check size={10} strokeWidth={3} className="ml-auto shrink-0 text-emerald-600" />}
                   {skipped && <SkipForward size={10} strokeWidth={2.4} className="ml-auto shrink-0 text-muted-2" />}
                 </span>
-                <span className={cn('w-full truncate text-[9px] leading-3', active ? 'text-accent' : 'text-muted-2')}>
+                <span className={cn('w-full truncate text-[10px] leading-4', active ? 'text-accent' : 'text-muted')}>
                   <span className="hidden sm:inline">{skipped ? 'not used by this query' : meta.description}</span>
                   <span className="sm:hidden">{meta.label}</span>
                 </span>
